@@ -1,25 +1,18 @@
-# Abdalrahman Mohammed Portfolio
+# Abdalrahman Mohammed | AI and Machine Learning Portfolio
 
-Personal portfolio website for Abdalrahman Mohammed, M.Sc. student in Artificial Intelligence and Machine Learning at Blekinge Institute of Technology.
+Personal portfolio for an M.Sc. Engineering student specializing in AI and Machine Learning at Blekinge Institute of Technology. The site collects selected engineering work, experience and education in one place.
 
-The website presents my experience, selected machine learning projects, technical skills, certifications, and contact information.
+[View the portfolio on GitHub Pages](https://aabb00dd.github.io/)
 
-## Live Website
+## Preview and check locally
 
-[View Portfolio](https://aabb00dd.github.io/Abdalrahman_Mohammed.github.io/)
+The site uses static HTML, CSS and JavaScript. Open `index.html` in a browser to preview it. With Node.js 24, run the same checks as GitHub Actions:
 
-## Built With
+```sh
+node --check script.js
+node --test
+```
 
-- HTML
-- CSS
-- JavaScript
-- GitHub Pages
+The tests cover local assets, page anchors, safe external link attributes, and the mobile navigation's keyboard interactions and focus behavior. GitHub Pages serves the static files directly. The Inter font is loaded from Google Fonts, with a system font fallback.
 
-## Sections
-
-- About
-- Experience
-- Projects
-- Skills
-- Certifications
-- Contact
+Project repositories document their own licenses and attribution. This repository has no separate license for the portfolio copy or photographs.
