@@ -2,28 +2,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Abdalrahman Mohammed | AI & Machine Learning Portfolio</title>
+  <title>Abdalrahman Mohammed | AI &amp; Machine Learning Portfolio</title>
 
-  <meta name="description" content="Portfolio of Abdalrahman Mohammed, M.Sc. Engineering student specializing in AI and Machine Learning at BTH. Experience in industrial computer vision, deep learning, MLOps, software engineering, generative AI, and AI-assisted development." />
+  <meta name="description" content="Portfolio of Abdalrahman Mohammed, M.Sc. Engineering student specializing in AI and Machine Learning at BTH. Experience in industrial computer vision, deep learning, MLOps, software engineering, generative AI, and AI-assisted development.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary">
       <a href="#home" class="logo">AM<span>/AI</span></a>
 
-      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-links">☰</button>
 
-      <div class="nav-links">
+      <div class="nav-links" id="primary-links">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
@@ -35,17 +36,17 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
 
     <!-- HERO -->
     <section id="home" class="hero section">
       <div class="hero-content">
-        <p class="eyebrow">AI & Machine Learning Portfolio</p>
+        <p class="eyebrow">AI &amp; Machine Learning Portfolio</p>
 
         <h1>Abdalrahman Mohammed</h1>
 
         <p class="hero-subtitle">
-          M.Sc. AI & Machine Learning @ BTH |
+          M.Sc. AI &amp; Machine Learning @ BTH |
           Master's Thesis @ NKT
         </p>
 
@@ -359,7 +360,7 @@
         <!-- MOVIE REVENUE PREDICTION -->
         <article class="project-card">
           <h3>
-            ⭐ Movie Revenue Prediction MLOps Pipeline
+            Movie Revenue Prediction MLOps Pipeline
           </h3>
 
           <p>
@@ -385,9 +386,9 @@
 
             <li>
               Implemented automated testing and
-              CI/CD workflows using pytest, Docker,
+              image verification and publishing workflows using pytest, Docker,
               and GitHub Actions to streamline
-              software validation and container publishing.
+              software validation.
             </li>
           </ul>
 
@@ -416,7 +417,7 @@
         <!-- E-COMMERCE ANALYTICS -->
         <article class="project-card">
           <h3>
-            ⭐ E-Commerce Customer & Sales Analytics Dashboard
+            E-Commerce Customer &amp; Sales Analytics Dashboard
           </h3>
 
           <p>
@@ -469,7 +470,7 @@
         <!-- ADVERSARIAL ATTACKS -->
         <article class="project-card">
           <h3>
-            ⭐ Adversarial Attacks on Facial Recognition
+            Adversarial Attacks on Facial Recognition
           </h3>
 
           <p>
@@ -517,6 +518,11 @@
           </a>
         </article>
 
+        <article class="project-card">
+          <h3>BTH Engineering Coursework</h3>
+          <p>Selected Blekinge Institute of Technology projects in full-stack engineering, machine learning and systems programming.</p>
+          <a href="https://github.com/aabb00dd/BTH-Engineering-Coursework">Browse coursework →</a>
+        </article>
       </div>
     </section>
 
@@ -529,7 +535,7 @@
       <div class="skills-grid">
 
         <div>
-          <h3>Programming & Data</h3>
+          <h3>Programming &amp; Data</h3>
           <p>
             Python, SQL, Pandas, NumPy,
             SQLite, Excel
@@ -537,7 +543,7 @@
         </div>
 
         <div>
-          <h3>Machine Learning & Computer Vision</h3>
+          <h3>Machine Learning &amp; Computer Vision</h3>
           <p>
             Machine Learning, Deep Learning,
             Computer Vision, PyTorch, TensorFlow,
@@ -547,7 +553,7 @@
         </div>
 
         <div>
-          <h3>Generative AI & AI-Assisted Development</h3>
+          <h3>Generative AI &amp; AI-Assisted Development</h3>
           <p>
             Prompt Engineering,
             Large Language Models (LLMs),
@@ -558,7 +564,7 @@
         </div>
 
         <div>
-          <h3>Software Engineering & MLOps</h3>
+          <h3>Software Engineering &amp; MLOps</h3>
           <p>
             Git, GitHub, FastAPI, REST APIs,
             Docker, GitHub Actions, CI/CD,
@@ -567,7 +573,7 @@
         </div>
 
         <div>
-          <h3>Development Tools & Cloud</h3>
+          <h3>Development Tools &amp; Cloud</h3>
           <p>
             Microsoft Azure (API Integrations),
             Data Visualization
