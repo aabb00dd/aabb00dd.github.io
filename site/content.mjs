@@ -174,17 +174,17 @@ export const experiences = [
     project: 'nkt-computer-vision',
   },
   {
-    organization: 'NKT',
-    title: 'Machine Learning Intern',
-    period: 'Jan – Jun 2026',
-    description: 'Built a reproducible Python computer vision pipeline and benchmarked nine classical and deep learning denoising methods across 22 industrial imaging datasets. A classical filter reduced average Speckle Index by approximately 36% in the internship evaluation.',
-  },
-  {
     organization: 'Malvacom & MCT Brattberg',
     title: 'Advanced Software Project in Teams',
     period: 'Sep 2026 – Present',
     description: 'Developing React and TypeScript features for project and task management and supporting integration and testing in a ten-person BTH team.',
     project: 'industrial-software',
+  },
+  {
+    organization: 'NKT',
+    title: 'Machine Learning Intern',
+    period: 'Jan – Jun 2026',
+    description: 'Built a reproducible Python computer vision pipeline and benchmarked nine classical and deep learning denoising methods across 22 industrial imaging datasets. A classical filter reduced average Speckle Index by approximately 36% in the internship evaluation.',
   },
   {
     organization: 'Blekinge Institute of Technology',

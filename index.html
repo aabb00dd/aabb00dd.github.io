@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abdalrahman Mohammed | AI &amp; Machine Learning Engineering</title>
   <meta name="description" content="Portfolio of Abdalrahman Mohammed, a final-year BTH AI and Machine Learning engineering student. Explore projects in MLOps, analytics, computer vision, and software engineering.">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="theme-color" content="#f5f7fb">
   <link rel="canonical" href="https://aabb00dd.github.io/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -23,96 +23,107 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header">
     <nav class="shell navigation" aria-label="Primary">
-      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home">AM<span>.</span></a>
+      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home"><span>AM.</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
       <ul class="nav-links" id="primary-links">
-        <li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li>
-        <li><a class="button button-outline nav-cv" href="/assets/abdalrahman-mohammed-cv.pdf" download>Download CV</a></li>
+        <li><a href="/" aria-current="page">Home</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
   <main id="main-content" tabindex="-1">
 <section class="hero shell" aria-labelledby="name">
-  <div>
-    <p class="availability"><span aria-hidden="true"></span> Available for graduate roles · June 2027</p>
-    <h1 id="name">Abdalrahman<br>Mohammed</h1>
+  <div class="hero-copy">
+    <p class="availability">Graduating June 2027 · Open to graduate and junior roles</p>
+    <h1 id="name">Abdalrahman Mohammed</h1>
     <p class="role">AI &amp; Machine Learning Engineering</p>
-    <p class="intro">I build reproducible ML pipelines, evaluate models, and package them as tested APIs and containers. I’m a final-year engineering student at BTH researching industrial computer vision with NKT.</p>
+    <p class="intro">I build reproducible ML pipelines and serve models through tested APIs and containers. In my final year at BTH, I’m researching industrial computer vision with NKT.</p>
     <div class="actions">
-      <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-      <a class="button button-outline" href="/assets/abdalrahman-mohammed-cv.pdf" download>Download CV</a>
+      <a class="button button-primary" href="#projects">View projects <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10m-4-4 4 4 4-4"/></svg></a>
+      <a class="button button-outline" href="https://github.com/aabb00dd">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 12 4m-5 0h5v5"/></svg></a>
+      <a class="text-link hero-contact" href="#contact">Contact <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
     </div>
-    <div class="profile-links"><a href="https://github.com/aabb00dd">GitHub <span class="arrow-diagonal" aria-hidden="true">→</span></a><a href="https://www.linkedin.com/in/abdalrahman-mohammed-987268238/">LinkedIn <span class="arrow-diagonal" aria-hidden="true">→</span></a></div>
   </div>
   <figure class="hero-portrait">
-    <img src="/assets/portrait.webp" alt="Abdalrahman Mohammed" width="400" height="400" fetchpriority="high">
+    <img src="/assets/portrait.webp" alt="Abdalrahman Mohammed" width="400" height="400">
     <figcaption>Karlskrona, Sweden</figcaption>
   </figure>
 </section>
 <section class="shell section" id="projects">
   <div class="section-title"><h2>Featured projects</h2></div>
-  <div class="card-grid"><article class="project-card">
-  <figure class="card-image"><img src="/assets/movie-api.webp" width="1280" height="607" alt="FastAPI documentation showing the movie service health and prediction endpoints." loading="lazy" decoding="async"><figcaption>Archived FastAPI interface from the project repository.</figcaption></figure>
+  <div class="featured-list"><article class="project-card featured-card">
+  <figure class="project-preview">
+  <div class="preview-frame"><img src="/assets/movie-api.webp" width="1280" height="607" alt="FastAPI documentation showing the movie service health and prediction endpoints." loading="lazy" decoding="async"></div>
+  <figcaption>Archived FastAPI interface from the project repository.</figcaption>
+</figure>
   <div class="card-body">
     <p class="project-status">Completed coursework extension</p>
     <h3>Movie Revenue Prediction MLOps</h3>
-    <p>A repeatable training pipeline and containerized API for predicting a movie’s revenue tier from TMDB metadata.</p>
-    <ul class="tags" aria-label="Technologies"><li>Python</li><li>XGBoost</li><li>FastAPI</li><li>MLflow</li><li>Docker</li></ul>
-    <p class="card-metric"><strong>1,153,446</strong> <span>raw movie records reported in the original study</span></p>
+    <p class="card-summary">A repeatable training pipeline and containerized API for predicting a movie’s revenue tier from TMDB metadata.</p>
+    <p class="card-metric"><strong>1,153,446</strong><span>raw movie records reported in the original study</span></p>
+    <ul class="stack" aria-label="Technologies"><li>Python</li><li>XGBoost</li><li>FastAPI</li><li>MLflow</li></ul>
     <div class="card-links">
-      <a class="text-link" href="/projects/movie-mlops/" aria-label="Read the Movie Revenue Prediction MLOps case study">Case study <span aria-hidden="true">→</span></a>
-      <a class="text-link secondary-link" href="https://github.com/aabb00dd/Movie-Revenue-Prediction-MLOps-Pipeline" aria-label="Open the repository for Movie Revenue Prediction MLOps">Repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>
+      <a class="text-link" href="/projects/movie-mlops/" aria-label="View case study for Movie Revenue Prediction MLOps">View case study <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+      <a class="text-link secondary-link" href="https://github.com/aabb00dd/Movie-Revenue-Prediction-MLOps-Pipeline" aria-label="GitHub repository for Movie Revenue Prediction MLOps">GitHub repository <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 12 4m-5 0h5v5"/></svg></a>
     </div>
   </div>
 </article>
-<article class="project-card">
-  <figure class="card-image"><img src="/assets/olist-dashboard.webp" width="1250" height="1205" alt="Archived Olist Excel dashboard with sales, geography, delivery, review, and payment charts." loading="lazy" decoding="async"><figcaption>Archived Excel dashboard created from the original Olist analysis.</figcaption></figure>
+<article class="project-card featured-card">
+  <figure class="project-preview">
+  <div class="preview-frame"><img src="/assets/olist-dashboard.webp" width="1250" height="1205" alt="Archived Olist Excel dashboard with sales, geography, delivery, review, and payment charts." loading="lazy" decoding="async"></div>
+  <figcaption>Archived Excel dashboard created from the original Olist analysis.</figcaption>
+</figure>
   <div class="card-body">
     <p class="project-status">Completed independent project</p>
     <h3>E-Commerce Customer &amp; Sales Analytics</h3>
-    <p>A tested SQL pipeline and Excel dashboard for marketplace sales, delivery, and customer reviews.</p>
-    <ul class="tags" aria-label="Technologies"><li>SQL</li><li>SQLite</li><li>Python</li><li>pandas</li><li>Excel</li></ul>
-    <p class="card-metric"><strong>96,478</strong> <span>delivered orders in the archived analysis</span></p>
+    <p class="card-summary">A tested SQL pipeline and Excel dashboard for marketplace sales, delivery, and customer reviews.</p>
+    <p class="card-metric"><strong>96,478</strong><span>delivered orders in the archived analysis</span></p>
+    <ul class="stack" aria-label="Technologies"><li>SQL</li><li>SQLite</li><li>Python</li><li>pandas</li></ul>
     <div class="card-links">
-      <a class="text-link" href="/projects/ecommerce-analytics/" aria-label="Read the E-Commerce Customer &amp; Sales Analytics case study">Case study <span aria-hidden="true">→</span></a>
-      <a class="text-link secondary-link" href="https://github.com/aabb00dd/ecommerce-customer-sales-dashboard" aria-label="Open the repository for E-Commerce Customer &amp; Sales Analytics">Repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>
+      <a class="text-link" href="/projects/ecommerce-analytics/" aria-label="View case study for E-Commerce Customer &amp; Sales Analytics">View case study <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+      <a class="text-link secondary-link" href="https://github.com/aabb00dd/ecommerce-customer-sales-dashboard" aria-label="GitHub repository for E-Commerce Customer &amp; Sales Analytics">GitHub repository <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 12 4m-5 0h5v5"/></svg></a>
     </div>
   </div>
 </article></div>
   <div class="project-group">
-    <div class="section-title"><h3>BTH Engineering Coursework</h3><a class="text-link" href="https://github.com/aabb00dd/BTH-Engineering-Coursework">Coursework repository <span class="arrow-diagonal" aria-hidden="true">→</span></a></div>
-    <div class="card-grid"><article class="project-card">
-  <figure class="card-image"><img src="/assets/health-platform.webp" width="1100" height="710" alt="The Swedish-language BTH Health Platform sign-in screen." loading="lazy" decoding="async"><figcaption>Screenshot of the locally running coursework interface.</figcaption></figure>
+    <div class="section-title"><h3>BTH Engineering Coursework</h3><a class="text-link" href="https://github.com/aabb00dd/BTH-Engineering-Coursework">Coursework repository <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 12 4m-5 0h5v5"/></svg></a></div>
+    <div class="card-grid"><article class="project-card coursework-card">
+  <figure class="project-preview">
+  <div class="preview-frame"><img src="/assets/health-platform.webp" width="1100" height="710" alt="The Swedish-language BTH Health Platform sign-in screen." loading="lazy" decoding="async"></div>
+  <figcaption>Screenshot of the locally running coursework interface.</figcaption>
+</figure>
   <div class="card-body">
     <p class="project-status">Completed BTH team coursework</p>
     <h4>Health Platform</h4>
-    <p>A full-stack learning platform that generates, grades, and records dosage calculation exercises.</p>
-    <ul class="tags" aria-label="Technologies"><li>React</li><li>Express</li><li>SQLite</li><li>Vitest</li><li>Jest</li></ul>
-    <p class="card-metric"><strong>151</strong> <span>passing automated tests across the app</span></p>
+    <p class="card-summary">A full-stack learning platform that generates, grades, and records dosage calculation exercises.</p>
+    <p class="card-metric"><strong>151</strong><span>passing automated tests across the app</span></p>
+    <ul class="stack" aria-label="Technologies"><li>React</li><li>Express</li><li>SQLite</li><li>Vitest</li></ul>
     <div class="card-links">
-      <a class="text-link" href="/projects/bth-health-platform/" aria-label="Read the Health Platform case study">Case study <span aria-hidden="true">→</span></a>
-      <a class="text-link secondary-link" href="https://github.com/aabb00dd/BTH-Engineering-Coursework/tree/main/Javascript/bth-health-platform" aria-label="Open the repository for Health Platform">Repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>
+      <a class="text-link" href="/projects/bth-health-platform/" aria-label="View case study for Health Platform">View case study <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+      <a class="text-link secondary-link" href="https://github.com/aabb00dd/BTH-Engineering-Coursework/tree/main/Javascript/bth-health-platform" aria-label="GitHub repository for Health Platform">GitHub repository <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 12 4m-5 0h5v5"/></svg></a>
     </div>
   </div>
 </article>
-<article class="project-card">
-  <figure class="card-image"><img src="/assets/wine-evaluation.webp" width="1046" height="462" alt="Bar chart comparing holdout accuracy of 70.3% without SMOTE and 66.9% with SMOTE." loading="lazy" decoding="async"><figcaption>Accuracy comparison generated from the documented local rerun.</figcaption></figure>
+<article class="project-card coursework-card">
+  <figure class="project-preview">
+  <div class="preview-frame"><img src="/assets/wine-evaluation.webp" width="1046" height="462" alt="Bar chart comparing holdout accuracy of 70.3% without SMOTE and 66.9% with SMOTE." loading="lazy" decoding="async"></div>
+  <figcaption>Accuracy comparison generated from the documented local rerun.</figcaption>
+</figure>
   <div class="card-body">
     <p class="project-status">Completed BTH coursework</p>
     <h4>Wine Quality Classification</h4>
-    <p>A controlled comparison of scikit-learn classification pipelines with and without training-fold resampling.</p>
-    <ul class="tags" aria-label="Technologies"><li>scikit-learn</li><li>imbalanced-learn</li><li>Python</li><li>Jupyter</li></ul>
-    <p class="card-metric"><strong>70.3%</strong> <span>holdout accuracy without SMOTE in the rerun</span></p>
+    <p class="card-summary">A controlled comparison of scikit-learn classification pipelines with and without training-fold resampling.</p>
+    <p class="card-metric"><strong>70.3%</strong><span>holdout accuracy without SMOTE in the rerun</span></p>
+    <ul class="stack" aria-label="Technologies"><li>scikit-learn</li><li>imbalanced-learn</li><li>Python</li><li>Jupyter</li></ul>
     <div class="card-links">
-      <a class="text-link" href="/projects/wine-quality/" aria-label="Read the Wine Quality Classification case study">Case study <span aria-hidden="true">→</span></a>
-      <a class="text-link secondary-link" href="https://github.com/aabb00dd/BTH-Engineering-Coursework/tree/main/Python/machine-learning/wine-quality" aria-label="Open the repository for Wine Quality Classification">Repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>
+      <a class="text-link" href="/projects/wine-quality/" aria-label="View case study for Wine Quality Classification">View case study <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+      <a class="text-link secondary-link" href="https://github.com/aabb00dd/BTH-Engineering-Coursework/tree/main/Python/machine-learning/wine-quality" aria-label="GitHub repository for Wine Quality Classification">GitHub repository <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 12 4m-5 0h5v5"/></svg></a>
     </div>
   </div>
 </article></div>
   </div>
   <div class="project-group">
     <div class="section-title"><h3>Applied research and industry work</h3></div>
-    <div class="card-grid research-grid"><article class="project-card">
+    <div class="card-grid research-grid"><article class="project-card research-card">
   <figure class="diagram">
   <figcaption>Research plan</figcaption>
   <ol><li>Controlled image acquisition</li><li>Image processing and model experiments</li><li>Detection and measurement evaluation</li></ol>
@@ -120,16 +131,16 @@
   <div class="card-body">
     <p class="project-status">Ongoing master’s thesis</p>
     <h4>Industrial Computer Vision at NKT</h4>
-    <p>Research on vision-based detection of submillimeter surface defects in stranded conductors.</p>
-    <ul class="tags" aria-label="Technologies"><li>Computer vision</li><li>Image acquisition</li><li>Machine learning</li></ul>
+    <p class="card-summary">Research on vision-based detection of submillimeter surface defects in stranded conductors.</p>
 
+    <ul class="stack" aria-label="Technologies"><li>Computer vision</li><li>Image acquisition</li><li>Machine learning</li></ul>
     <div class="card-links">
-      <a class="text-link" href="/projects/nkt-computer-vision/" aria-label="Read the Industrial Computer Vision at NKT case study">Case study <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="/projects/nkt-computer-vision/" aria-label="View case study for Industrial Computer Vision at NKT">View case study <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
 
     </div>
   </div>
 </article>
-<article class="project-card">
+<article class="project-card research-card">
   <figure class="diagram">
   <figcaption>Experiment overview</figcaption>
   <ol><li>Closed-set test data</li><li>ResNet-18 and ResNet-101</li><li>Clean and perturbed evaluation</li><li>Defense comparison</li></ol>
@@ -137,16 +148,16 @@
   <div class="card-body">
     <p class="project-status">Completed BTH security coursework</p>
     <h4>Facial Recognition Robustness</h4>
-    <p>An experimental comparison of clean accuracy and model robustness for two ResNet classifiers.</p>
-    <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Torchvision</li><li>ResNet</li><li>Model evaluation</li></ul>
-    <p class="card-metric"><strong>95.63%</strong> <span>historical ResNet-101 clean test accuracy</span></p>
+    <p class="card-summary">An experimental comparison of clean accuracy and model robustness for two ResNet classifiers.</p>
+    <p class="card-metric"><strong>95.63%</strong><span>historical ResNet-101 clean test accuracy</span></p>
+    <ul class="stack" aria-label="Technologies"><li>PyTorch</li><li>Torchvision</li><li>ResNet</li><li>Model evaluation</li></ul>
     <div class="card-links">
-      <a class="text-link" href="/projects/facial-robustness/" aria-label="Read the Facial Recognition Robustness case study">Case study <span aria-hidden="true">→</span></a>
-      <a class="text-link secondary-link" href="https://github.com/aabb00dd/BTH-Engineering-Coursework/tree/main/Python/deep-learning/facial-recognition-robustness" aria-label="Open the repository for Facial Recognition Robustness">Repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>
+      <a class="text-link" href="/projects/facial-robustness/" aria-label="View case study for Facial Recognition Robustness">View case study <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+      <a class="text-link secondary-link" href="https://github.com/aabb00dd/BTH-Engineering-Coursework/tree/main/Python/deep-learning/facial-recognition-robustness" aria-label="GitHub repository for Facial Recognition Robustness">GitHub repository <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 12 4m-5 0h5v5"/></svg></a>
     </div>
   </div>
 </article>
-<article class="project-card">
+<article class="project-card research-card">
   <figure class="diagram">
   <figcaption>Public contribution scope</figcaption>
   <ol><li>Customer workflow requirements</li><li>React project and task views</li><li>Team review, testing and integration</li></ol>
@@ -154,11 +165,11 @@
   <div class="card-body">
     <p class="project-status">Ongoing BTH industry collaboration</p>
     <h4>Industrial Software Engineering</h4>
-    <p>Frontend and integration work in a BTH team project with Malvacom and MCT Brattberg.</p>
-    <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Docker</li><li>Azure</li></ul>
-    <p class="card-metric"><strong>10</strong> <span>members in the coursework team</span></p>
+    <p class="card-summary">Frontend and integration work in a BTH team project with Malvacom and MCT Brattberg.</p>
+    <p class="card-metric"><strong>10</strong><span>members in the coursework team</span></p>
+    <ul class="stack" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Docker</li></ul>
     <div class="card-links">
-      <a class="text-link" href="/projects/industrial-software/" aria-label="Read the Industrial Software Engineering case study">Case study <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="/projects/industrial-software/" aria-label="View case study for Industrial Software Engineering">View case study <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
 
     </div>
   </div>
@@ -172,32 +183,32 @@
     <article>
       <p class="project-status">Oct 2026 – Present</p>
       <div>
-        <h3>Master’s Thesis</h3>
-        <p class="organization">NKT</p>
+        <h3>NKT</h3>
+        <p class="position">Master’s Thesis</p>
         <p>Investigating industrial surface defect detection and designing controlled image acquisition for machine learning experiments.</p>
-        <a class="text-link" href="/projects/nkt-computer-vision/">View NKT case study <span aria-hidden="true">→</span></a>
-      </div>
-    </article><article>
-      <p class="project-status">Jan – Jun 2026</p>
-      <div>
-        <h3>Machine Learning Intern</h3>
-        <p class="organization">NKT</p>
-        <p>Built a reproducible Python computer vision pipeline and benchmarked nine classical and deep learning denoising methods across 22 industrial imaging datasets. A classical filter reduced average Speckle Index by approximately 36% in the internship evaluation.</p>
-
+        <a class="text-link" href="/projects/nkt-computer-vision/">View NKT case study <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
       </div>
     </article><article>
       <p class="project-status">Sep 2026 – Present</p>
       <div>
-        <h3>Advanced Software Project in Teams</h3>
-        <p class="organization">Malvacom &amp; MCT Brattberg</p>
+        <h3>Malvacom &amp; MCT Brattberg</h3>
+        <p class="position">Advanced Software Project in Teams</p>
         <p>Developing React and TypeScript features for project and task management and supporting integration and testing in a ten-person BTH team.</p>
-        <a class="text-link" href="/projects/industrial-software/">View Malvacom &amp; MCT Brattberg case study <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/projects/industrial-software/">View Malvacom &amp; MCT Brattberg case study <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+      </div>
+    </article><article>
+      <p class="project-status">Jan – Jun 2026</p>
+      <div>
+        <h3>NKT</h3>
+        <p class="position">Machine Learning Intern</p>
+        <p>Built a reproducible Python computer vision pipeline and benchmarked nine classical and deep learning denoising methods across 22 industrial imaging datasets. A classical filter reduced average Speckle Index by approximately 36% in the internship evaluation.</p>
+
       </div>
     </article><article>
       <p class="project-status">Alongside my studies</p>
       <div>
-        <h3>Student Ambassador &amp; Student Mentor</h3>
-        <p class="organization">Blekinge Institute of Technology</p>
+        <h3>Blekinge Institute of Technology</h3>
+        <p class="position">Student Ambassador &amp; Student Mentor</p>
         <p>Support university outreach, prospective students, and academic guidance.</p>
 
       </div>
@@ -224,6 +235,6 @@
     <div class="actions"><a class="button button-primary" href="mailto:abod1973.haitham@gmail.com">Email me</a><a class="button button-outline" href="https://www.linkedin.com/in/abdalrahman-mohammed-987268238/">LinkedIn</a><a class="button button-outline" href="https://github.com/aabb00dd">GitHub</a></div>
   </div>
 </section></main>
-  <footer class="shell footer"><span>Abdalrahman Mohammed</span><a href="/">Back to portfolio</a></footer>
+  <footer class="shell footer"><span>Abdalrahman Mohammed</span><a href="/">Portfolio home</a></footer>
 </body>
 </html>

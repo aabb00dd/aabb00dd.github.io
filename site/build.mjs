@@ -3,7 +3,6 @@ import { dirname } from 'node:path';
 import { certificates, coursework, experiences, person, projects, skills } from './content.mjs';
 
 const root = new URL('../', import.meta.url);
-const cvFile = '/assets/abdalrahman-mohammed-cv.pdf';
 const contact = `mailto:${person.email}`;
 const canonical = path => `${person.url}${path}`;
 const projectPath = slug => `/projects/${slug}/`;
@@ -13,24 +12,26 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({
 
 const pages = new Map();
 
-function nav() {
+function nav(home) {
   const links = [
     ['Home', '/'], ['Projects', '/#projects'], ['Experience', '/#experience'],
     ['Skills', '/#skills'], ['About', '/#about'], ['Contact', '/#contact'],
   ];
   return `<header class="site-header">
     <nav class="shell navigation" aria-label="Primary">
-      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home">AM<span>.</span></a>
+      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home"><span>AM.</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
       <ul class="nav-links" id="primary-links">
-        ${links.map(([text, path]) => `<li><a href="${path}">${text}</a></li>`).join('')}
-        <li><a class="button button-outline nav-cv" href="${cvFile}" download>Download CV</a></li>
+        ${links.map(([text, path]) => {
+          const current = home ? path === '/' ? 'page' : '' : path === '/#projects' ? 'location' : '';
+          return `<li><a href="${path}"${current ? ` aria-current="${current}"` : ''}>${text}</a></li>`;
+        }).join('')}
       </ul>
     </nav>
   </header>`;
 }
 
-function html({ path, title, description, body, social = '/assets/social.jpg', home = false, cv = false }) {
+function html({ path, title, description, body, social = '/assets/social.jpg', home = false }) {
   const meta = {
     'og:title': title,
     'og:description': description,
@@ -56,26 +57,35 @@ function html({ path, title, description, body, social = '/assets/social.jpg', h
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="theme-color" content="#f5f7fb">
   <link rel="canonical" href="${canonical(path)}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   ${Object.entries(meta).map(([property, value]) => `<meta property="${property}" content="${escape(value)}">`).join('\n  ')}
   <meta name="twitter:card" content="summary_large_image">
   ${home ? `<script type="application/ld+json">${JSON.stringify(profile).replaceAll('<', '\\u003c')}</script>` : ''}
-  ${cv ? '<meta name="robots" content="noindex">' : '<script defer src="/script.js"></script>'}
+  <script defer src="/script.js"></script>
 </head>
-<body${cv ? ' class="cv-page"' : ''}>
-  ${cv ? '' : `<a class="skip-link" href="#main-content">Skip to content</a>${nav()}`}
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>${nav(home)}
   <main id="main-content" tabindex="-1">${body}</main>
-  ${cv ? '' : `<footer class="shell footer"><span>${person.name}</span><a href="/">Back to portfolio</a></footer>`}
+  <footer class="shell footer"><span>${person.name}</span><a href="/">Portfolio home</a></footer>
 </body>
 </html>
 `.replace(/[ \t]+$/gm, '');
 }
 
-function tags(stack) {
-  return `<ul class="tags" aria-label="Technologies">${stack.map(technology => `<li>${escape(technology)}</li>`).join('')}</ul>`;
+function icon(name) {
+  const paths = {
+    right: 'M3 8h10m-4-4 4 4-4 4',
+    down: 'M8 3v10m-4-4 4 4 4-4',
+    external: 'M5 11 12 4m-5 0h5v5',
+  };
+  return `<svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
+}
+
+function stackList(stack) {
+  return `<ul class="stack" aria-label="Technologies">${stack.map(technology => `<li>${escape(technology)}</li>`).join('')}</ul>`;
 }
 
 function image(preview, lazy = true) {
@@ -89,19 +99,38 @@ function diagram(project) {
 </figure>`;
 }
 
+function preview(project) {
+  return `<figure class="project-preview">
+  <div class="preview-frame">${image(project.preview)}</div>
+  <figcaption>${escape(project.preview.caption)}</figcaption>
+</figure>`;
+}
+
+function metric(project, className) {
+  if (!project.metric) return '';
+  const [value, description] = project.metric;
+  return `<p class="${className}"><strong>${escape(value)}</strong><span>${escape(description)}</span></p>`;
+}
+
+function repository(project, className) {
+  if (!project.repo) return '';
+  return `<a class="${className}" href="${project.repo}" aria-label="GitHub repository for ${escape(project.title)}">GitHub repository ${icon('external')}</a>`;
+}
+
 function card(project) {
-  const heading = project.group === 'featured' ? 'h3' : 'h4';
-  return `<article class="project-card">
-  ${project.preview ? `<figure class="card-image">${image(project.preview)}<figcaption>${escape(project.preview.caption)}</figcaption></figure>` : diagram(project)}
+  const featured = project.group === 'featured';
+  const heading = featured ? 'h3' : 'h4';
+  return `<article class="project-card ${project.group}-card">
+  ${project.preview ? preview(project) : diagram(project)}
   <div class="card-body">
     <p class="project-status">${escape(project.status)}</p>
     <${heading}>${escape(project.title)}</${heading}>
-    <p>${escape(project.summary)}</p>
-    ${tags(project.stack)}
-    ${project.metric ? `<p class="card-metric"><strong>${escape(project.metric[0])}</strong> <span>${escape(project.metric[1])}</span></p>` : ''}
+    <p class="card-summary">${escape(project.summary)}</p>
+    ${metric(project, 'card-metric')}
+    ${stackList(project.stack.slice(0, 4))}
     <div class="card-links">
-      <a class="text-link" href="${projectPath(project.slug)}" aria-label="Read the ${escape(project.title)} case study">Case study <span aria-hidden="true">→</span></a>
-      ${project.repo ? `<a class="text-link secondary-link" href="${project.repo}" aria-label="Open the repository for ${escape(project.title)}">Repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>` : ''}
+      <a class="text-link" href="${projectPath(project.slug)}" aria-label="View case study for ${escape(project.title)}">View case study ${icon('right')}</a>
+      ${repository(project, 'text-link secondary-link')}
     </div>
   </div>
 </article>`;
@@ -114,27 +143,27 @@ function cards(group) {
 function home() {
   return `
 <section class="hero shell" aria-labelledby="name">
-  <div>
-    <p class="availability"><span aria-hidden="true"></span> Available for graduate roles · ${person.graduation}</p>
-    <h1 id="name">Abdalrahman<br>Mohammed</h1>
+  <div class="hero-copy">
+    <p class="availability">Graduating ${person.graduation} · Open to graduate and junior roles</p>
+    <h1 id="name">${person.name}</h1>
     <p class="role">${escape(person.title)}</p>
-    <p class="intro">I build reproducible ML pipelines, evaluate models, and package them as tested APIs and containers. I’m a final-year engineering student at BTH researching industrial computer vision with NKT.</p>
+    <p class="intro">I build reproducible ML pipelines and serve models through tested APIs and containers. In my final year at BTH, I’m researching industrial computer vision with NKT.</p>
     <div class="actions">
-      <a class="button button-primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-      <a class="button button-outline" href="${cvFile}" download>Download CV</a>
+      <a class="button button-primary" href="#projects">View projects ${icon('down')}</a>
+      <a class="button button-outline" href="${person.github}">GitHub ${icon('external')}</a>
+      <a class="text-link hero-contact" href="#contact">Contact ${icon('right')}</a>
     </div>
-    <div class="profile-links"><a href="${person.github}">GitHub <span class="arrow-diagonal" aria-hidden="true">→</span></a><a href="${person.linkedin}">LinkedIn <span class="arrow-diagonal" aria-hidden="true">→</span></a></div>
   </div>
   <figure class="hero-portrait">
-    <img src="/assets/portrait.webp" alt="Abdalrahman Mohammed" width="400" height="400" fetchpriority="high">
+    <img src="/assets/portrait.webp" alt="Abdalrahman Mohammed" width="400" height="400">
     <figcaption>Karlskrona, Sweden</figcaption>
   </figure>
 </section>
 <section class="shell section" id="projects">
   <div class="section-title"><h2>Featured projects</h2></div>
-  <div class="card-grid">${cards('featured')}</div>
+  <div class="featured-list">${cards('featured')}</div>
   <div class="project-group">
-    <div class="section-title"><h3>BTH Engineering Coursework</h3><a class="text-link" href="${coursework}">Coursework repository <span class="arrow-diagonal" aria-hidden="true">→</span></a></div>
+    <div class="section-title"><h3>BTH Engineering Coursework</h3><a class="text-link" href="${coursework}">Coursework repository ${icon('external')}</a></div>
     <div class="card-grid">${cards('coursework')}</div>
   </div>
   <div class="project-group">
@@ -149,10 +178,10 @@ function home() {
     ${experiences.map(item => `<article>
       <p class="project-status">${escape(item.period)}</p>
       <div>
-        <h3>${escape(item.title)}</h3>
-        <p class="organization">${escape(item.organization)}</p>
+        <h3>${escape(item.organization)}</h3>
+        <p class="position">${escape(item.title)}</p>
         <p>${escape(item.description)}</p>
-        ${item.project ? `<a class="text-link" href="${projectPath(item.project)}">View ${escape(item.organization)} case study <span aria-hidden="true">→</span></a>` : ''}
+        ${item.project ? `<a class="text-link" href="${projectPath(item.project)}">View ${escape(item.organization)} case study ${icon('right')}</a>` : ''}
       </div>
     </article>`).join('')}
     </div>
@@ -179,49 +208,50 @@ function home() {
 </section>`;
 }
 
-function study(project) {
-  return `
-<div class="shell study">
-  <a class="text-link back-link" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
-  <header class="study-heading">
-    <p class="project-status">${escape(project.status)}${project.period ? ` · ${escape(project.period)}` : ''}</p>
-    <h1>${escape(project.title)}</h1>
-    <p class="intro">${escape(project.summary)}</p>
-    ${tags(project.stack)}
-    ${project.repo ? `<a href="${project.repo}" class="button button-outline">View repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>` : ''}
-  </header>
-  ${project.metric ? `<p class="study-metric"><strong>${escape(project.metric[0])}</strong> ${escape(project.metric[1])}</p>` : ''}
-  ${project.preview ? `<figure class="study-image">${image(project.preview, false)}<figcaption>${escape(project.preview.caption)}</figcaption></figure>` : ''}
-  <section class="study-section"><h2>The problem</h2><p>${escape(project.problem)}</p></section>
-  <section class="study-section"><h2>Technical approach</h2><div><p>${escape(project.approach)}</p>${diagram(project)}</div></section>
-  <section class="study-section"><h2>My contribution</h2><p>${escape(project.contribution)}</p></section>
-  <section class="study-section"><h2>Results and evaluation</h2><ul class="study-results">${project.results.map(result => `<li>${escape(result)}</li>`).join('')}</ul></section>
-  <section class="study-section"><h2>Limitations</h2><p>${escape(project.limits)}</p></section>
-</div>`;
-}
+const studySections = [
+  ['problem', 'The problem'],
+  ['approach', 'Technical approach'],
+  ['contribution', 'My contribution'],
+  ['results', 'Results and evaluation'],
+  ['limits', 'Limitations'],
+];
 
-function cv() {
-  const repo = slug => projects.find(project => project.slug === slug).repo;
-  const items = [
-    ['Movie Revenue Prediction MLOps Pipeline', 'Mar – Jun 2026', 'Developed the XGBoost and MLflow pipeline, containerized FastAPI service, and GitHub Actions verification. The original study reported over 1.15 million raw records. An earlier run reported 0.904 ROC-AUC and 0.825 F1 before the evaluation correction.', repo('movie-mlops')],
-    ['E-Commerce Customer & Sales Analytics', 'Jan – Mar 2026', 'Built a SQLite and Python pipeline and Excel dashboard for Olist sales, orders, and delivery. The archived analysis covers 96,478 delivered orders and reports R$15.49 million in item revenue.', repo('ecommerce-analytics')],
-    ['Facial Recognition Robustness', 'Oct 2025 – Jan 2026', 'Fine-tuned ResNet-18 and ResNet-101 using PyTorch. The historical coursework study reports 92.35% and 95.63% clean test accuracy, respectively. ResNet-101 digital patch misclassification fell from 95.08% to 3.28% in the evaluated defense condition.', repo('facial-robustness')],
-  ];
-  return `<article class="cv">
-  <header>
-    <h1>${person.name}</h1>
-    <p class="cv-title">${escape(person.title)}</p>
-    <p>Karlskrona, Sweden · <a href="${contact}">${person.email}</a></p>
-    <p><a href="${person.linkedin}">LinkedIn</a> · <a href="${person.github}">GitHub</a> · <a href="${canonical('/')}">Portfolio</a></p>
+function study(project) {
+  const sectionContent = {
+    problem: `<p>${escape(project.problem)}</p>`,
+    approach: `<p>${escape(project.approach)}</p>${diagram(project)}`,
+    contribution: `<p>${escape(project.contribution)}</p>`,
+    results: `<ul class="study-results">${project.results.map(result => `<li>${escape(result)}</li>`).join('')}</ul>`,
+    limits: `<p>${escape(project.limits)}</p>`,
+  };
+  return `
+<article class="shell study">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">${escape(project.title)}</li></ol>
+  </nav>
+  <header class="study-heading">
+    <div>
+      <p class="project-status">${escape(project.status)}${project.period ? ` · ${escape(project.period)}` : ''}</p>
+      <h1>${escape(project.title)}</h1>
+      <p class="intro">${escape(project.summary)}</p>
+      ${stackList(project.stack)}
+      ${repository(project, 'button button-outline')}
+    </div>
+    ${metric(project, 'study-metric')}
   </header>
-  <section><h2>Profile</h2><p>Final-year M.Sc. in Engineering student specializing in Artificial Intelligence and Machine Learning at Blekinge Institute of Technology. Expected graduation June 2027. Experience across industrial computer vision, end-to-end machine learning, and software engineering.</p></section>
-  <section><h2>Experience</h2>${experiences.filter(item => item.organization !== 'Blekinge Institute of Technology').map(item =>
-    `<div class="cv-entry"><h3>${escape(item.title)} · ${escape(item.organization)}</h3><p class="cv-date">${escape(item.period)}</p><p>${escape(item.description)}</p></div>`).join('')}</section>
-  <section><h2>Selected projects</h2>${items.map(([name, date, detail, repo]) =>
-    `<div class="cv-entry"><h3><a href="${repo}">${escape(name)}</a></h3><p class="cv-date">${escape(date)}</p><p>${escape(detail)}</p></div>`).join('')}</section>
-  <section><h2>Education</h2><div class="cv-entry"><h3>Blekinge Institute of Technology</h3><p class="cv-date">Aug 2022 – Jun 2027</p><p>M.Sc. in Engineering, Artificial Intelligence and Machine Learning. Student Ambassador and Student Mentor.</p></div></section>
-  <section><h2>Technical skills</h2>${skills.map(([name, list]) => `<p><strong>${escape(name)}</strong> · ${escape(list)}</p>`).join('')}</section>
-  <section><h2>Certifications and languages</h2>${certificates.map(([name, url]) => `<p><a href="${url}">${escape(name)}</a> · 2026</p>`).join('')}<p>Arabic (native), English and Swedish (full professional proficiency).</p></section>
+  <div class="study-layout">
+    <nav class="study-nav" aria-label="On this page">
+      <p>On this page</p>
+      <ul>${studySections.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ul>
+    </nav>
+    <div class="study-content">
+      ${project.preview ? `<figure class="study-image">${image(project.preview, false)}<figcaption>${escape(project.preview.caption)}</figcaption></figure>` : ''}
+      ${studySections.map(([id, title]) => `<section class="study-section" id="${id}" aria-labelledby="${id}-heading">
+        <h2 id="${id}-heading">${title}</h2>${sectionContent[id]}
+      </section>`).join('')}
+      <a class="text-link all-projects" href="/#projects">All projects ${icon('right')}</a>
+    </div>
+  </div>
 </article>`;
 }
 
@@ -238,12 +268,6 @@ for (const project of projects) {
     social: project.preview ? `/assets/${project.preview.src}` : undefined,
   }));
 }
-
-pages.set('cv/index.html', html({
-  path: '/cv/', title: `CV | ${person.name}`,
-  description: 'Curriculum vitae for Abdalrahman Mohammed.',
-  body: cv(), cv: true,
-}));
 
 const routes = ['/', ...projects.map(project => projectPath(project.slug))];
 pages.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(path => `  <url><loc>${canonical(path)}</loc></url>`).join('\n')}\n</urlset>\n`);

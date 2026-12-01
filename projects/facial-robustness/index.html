@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Facial Recognition Robustness | Abdalrahman Mohammed</title>
   <meta name="description" content="An experimental comparison of clean accuracy and model robustness for two ResNet classifiers.">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="theme-color" content="#f5f7fb">
   <link rel="canonical" href="https://aabb00dd.github.io/projects/facial-robustness/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -23,35 +23,53 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header">
     <nav class="shell navigation" aria-label="Primary">
-      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home">AM<span>.</span></a>
+      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home"><span>AM.</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
       <ul class="nav-links" id="primary-links">
-        <li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li>
-        <li><a class="button button-outline nav-cv" href="/assets/abdalrahman-mohammed-cv.pdf" download>Download CV</a></li>
+        <li><a href="/">Home</a></li><li><a href="/#projects" aria-current="location">Projects</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
   <main id="main-content" tabindex="-1">
-<div class="shell study">
-  <a class="text-link back-link" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+<article class="shell study">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">Facial Recognition Robustness</li></ol>
+  </nav>
   <header class="study-heading">
-    <p class="project-status">Completed BTH security coursework · Oct 2025 – Jan 2026</p>
-    <h1>Facial Recognition Robustness</h1>
-    <p class="intro">An experimental comparison of clean accuracy and model robustness for two ResNet classifiers.</p>
-    <ul class="tags" aria-label="Technologies"><li>PyTorch</li><li>Torchvision</li><li>ResNet</li><li>Model evaluation</li></ul>
-    <a href="https://github.com/aabb00dd/BTH-Engineering-Coursework/tree/main/Python/deep-learning/facial-recognition-robustness" class="button button-outline">View repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>
+    <div>
+      <p class="project-status">Completed BTH security coursework · Oct 2025 – Jan 2026</p>
+      <h1>Facial Recognition Robustness</h1>
+      <p class="intro">An experimental comparison of clean accuracy and model robustness for two ResNet classifiers.</p>
+      <ul class="stack" aria-label="Technologies"><li>PyTorch</li><li>Torchvision</li><li>ResNet</li><li>Model evaluation</li></ul>
+      <a class="button button-outline" href="https://github.com/aabb00dd/BTH-Engineering-Coursework/tree/main/Python/deep-learning/facial-recognition-robustness" aria-label="GitHub repository for Facial Recognition Robustness">GitHub repository <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 12 4m-5 0h5v5"/></svg></a>
+    </div>
+    <p class="study-metric"><strong>95.63%</strong><span>historical ResNet-101 clean test accuracy</span></p>
   </header>
-  <p class="study-metric"><strong>95.63%</strong> historical ResNet-101 clean test accuracy</p>
+  <div class="study-layout">
+    <nav class="study-nav" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#problem">The problem</a></li><li><a href="#approach">Technical approach</a></li><li><a href="#contribution">My contribution</a></li><li><a href="#results">Results and evaluation</a></li><li><a href="#limits">Limitations</a></li></ul>
+    </nav>
+    <div class="study-content">
 
-  <section class="study-section"><h2>The problem</h2><p>Evaluate how much clean accuracy reveals about the robustness of a closed-set facial identity classifier.</p></section>
-  <section class="study-section"><h2>Technical approach</h2><div><p>The study compared ResNet-18 and ResNet-101 on clean and perturbed inputs and evaluated defenses including adversarial training. The coursework report documents the study.</p><figure class="diagram">
+      <section class="study-section" id="problem" aria-labelledby="problem-heading">
+        <h2 id="problem-heading">The problem</h2><p>Evaluate how much clean accuracy reveals about the robustness of a closed-set facial identity classifier.</p>
+      </section><section class="study-section" id="approach" aria-labelledby="approach-heading">
+        <h2 id="approach-heading">Technical approach</h2><p>The study compared ResNet-18 and ResNet-101 on clean and perturbed inputs and evaluated defenses including adversarial training. The coursework report documents the study.</p><figure class="diagram">
   <figcaption>Experiment overview</figcaption>
   <ol><li>Closed-set test data</li><li>ResNet-18 and ResNet-101</li><li>Clean and perturbed evaluation</li><li>Defense comparison</li></ol>
-</figure></div></section>
-  <section class="study-section"><h2>My contribution</h2><p>I fine-tuned both PyTorch classifiers and contributed to the robustness comparison and defense evaluation.</p></section>
-  <section class="study-section"><h2>Results and evaluation</h2><ul class="study-results"><li>The coursework report recorded clean test accuracy of 92.35% for ResNet-18 and 95.63% for ResNet-101.</li><li>For the evaluated ResNet-101 digital patch condition, the report measured 95.08% misclassification before adversarial training and 3.28% afterward.</li></ul></section>
-  <section class="study-section"><h2>Limitations</h2><p>These are historical results from a closed-set coursework experiment. The limited physical evaluation and dataset constrain generalization to real verification systems. The case study uses the BTH report page as its evidence link.</p></section>
-</div></main>
-  <footer class="shell footer"><span>Abdalrahman Mohammed</span><a href="/">Back to portfolio</a></footer>
+</figure>
+      </section><section class="study-section" id="contribution" aria-labelledby="contribution-heading">
+        <h2 id="contribution-heading">My contribution</h2><p>I fine-tuned both PyTorch classifiers and contributed to the robustness comparison and defense evaluation.</p>
+      </section><section class="study-section" id="results" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results and evaluation</h2><ul class="study-results"><li>The coursework report recorded clean test accuracy of 92.35% for ResNet-18 and 95.63% for ResNet-101.</li><li>For the evaluated ResNet-101 digital patch condition, the report measured 95.08% misclassification before adversarial training and 3.28% afterward.</li></ul>
+      </section><section class="study-section" id="limits" aria-labelledby="limits-heading">
+        <h2 id="limits-heading">Limitations</h2><p>These are historical results from a closed-set coursework experiment. The limited physical evaluation and dataset constrain generalization to real verification systems. The case study uses the BTH report page as its evidence link.</p>
+      </section>
+      <a class="text-link all-projects" href="/#projects">All projects <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</article></main>
+  <footer class="shell footer"><span>Abdalrahman Mohammed</span><a href="/">Portfolio home</a></footer>
 </body>
 </html>

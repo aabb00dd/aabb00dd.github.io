@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>E-Commerce Customer &amp; Sales Analytics | Abdalrahman Mohammed</title>
   <meta name="description" content="A tested SQL pipeline and Excel dashboard for marketplace sales, delivery, and customer reviews.">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="theme-color" content="#f5f7fb">
   <link rel="canonical" href="https://aabb00dd.github.io/projects/ecommerce-analytics/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -23,35 +23,53 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header">
     <nav class="shell navigation" aria-label="Primary">
-      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home">AM<span>.</span></a>
+      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home"><span>AM.</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
       <ul class="nav-links" id="primary-links">
-        <li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li>
-        <li><a class="button button-outline nav-cv" href="/assets/abdalrahman-mohammed-cv.pdf" download>Download CV</a></li>
+        <li><a href="/">Home</a></li><li><a href="/#projects" aria-current="location">Projects</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
   <main id="main-content" tabindex="-1">
-<div class="shell study">
-  <a class="text-link back-link" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+<article class="shell study">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">E-Commerce Customer &amp; Sales Analytics</li></ol>
+  </nav>
   <header class="study-heading">
-    <p class="project-status">Completed independent project · Jan – Mar 2026</p>
-    <h1>E-Commerce Customer &amp; Sales Analytics</h1>
-    <p class="intro">A tested SQL pipeline and Excel dashboard for marketplace sales, delivery, and customer reviews.</p>
-    <ul class="tags" aria-label="Technologies"><li>SQL</li><li>SQLite</li><li>Python</li><li>pandas</li><li>Excel</li></ul>
-    <a href="https://github.com/aabb00dd/ecommerce-customer-sales-dashboard" class="button button-outline">View repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>
+    <div>
+      <p class="project-status">Completed independent project · Jan – Mar 2026</p>
+      <h1>E-Commerce Customer &amp; Sales Analytics</h1>
+      <p class="intro">A tested SQL pipeline and Excel dashboard for marketplace sales, delivery, and customer reviews.</p>
+      <ul class="stack" aria-label="Technologies"><li>SQL</li><li>SQLite</li><li>Python</li><li>pandas</li><li>Excel</li></ul>
+      <a class="button button-outline" href="https://github.com/aabb00dd/ecommerce-customer-sales-dashboard" aria-label="GitHub repository for E-Commerce Customer &amp; Sales Analytics">GitHub repository <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 12 4m-5 0h5v5"/></svg></a>
+    </div>
+    <p class="study-metric"><strong>96,478</strong><span>delivered orders in the archived analysis</span></p>
   </header>
-  <p class="study-metric"><strong>96,478</strong> delivered orders in the archived analysis</p>
-  <figure class="study-image"><img src="/assets/olist-dashboard.webp" width="1250" height="1205" alt="Archived Olist Excel dashboard with sales, geography, delivery, review, and payment charts." decoding="async"><figcaption>Archived Excel dashboard created from the original Olist analysis.</figcaption></figure>
-  <section class="study-section"><h2>The problem</h2><p>Answer marketplace questions about revenue, delivery reliability, seller and regional performance, and reviews while keeping the counting grain consistent.</p></section>
-  <section class="study-section"><h2>Technical approach</h2><div><p>The loader stages a database and checks join keys before replacing the output. SQL aggregates reviews and payments before joining them to delivered order items. Category and seller summaries weight each order once for review scores and keep unreviewed orders in revenue totals.</p><figure class="diagram">
+  <div class="study-layout">
+    <nav class="study-nav" aria-label="On this page">
+      <p>On this page</p>
+      <ul><li><a href="#problem">The problem</a></li><li><a href="#approach">Technical approach</a></li><li><a href="#contribution">My contribution</a></li><li><a href="#results">Results and evaluation</a></li><li><a href="#limits">Limitations</a></li></ul>
+    </nav>
+    <div class="study-content">
+      <figure class="study-image"><img src="/assets/olist-dashboard.webp" width="1250" height="1205" alt="Archived Olist Excel dashboard with sales, geography, delivery, review, and payment charts." decoding="async"><figcaption>Archived Excel dashboard created from the original Olist analysis.</figcaption></figure>
+      <section class="study-section" id="problem" aria-labelledby="problem-heading">
+        <h2 id="problem-heading">The problem</h2><p>Answer marketplace questions about revenue, delivery reliability, seller and regional performance, and reviews while keeping the counting grain consistent.</p>
+      </section><section class="study-section" id="approach" aria-labelledby="approach-heading">
+        <h2 id="approach-heading">Technical approach</h2><p>The loader stages a database and checks join keys before replacing the output. SQL aggregates reviews and payments before joining them to delivered order items. Category and seller summaries weight each order once for review scores and keep unreviewed orders in revenue totals.</p><figure class="diagram">
   <figcaption>System architecture</figcaption>
   <ol><li>Nine Olist CSVs</li><li>SQLite tables and key checks</li><li>Order-item and order views</li><li>KPI queries and CSV exports</li><li>Notebook and Excel</li></ol>
-</figure></div></section>
-  <section class="study-section"><h2>My contribution</h2><p>I built the SQLite analyses, delivered-order KPIs, exploratory notebook and Excel dashboard. The repository includes reproducible CSV ingestion, SQL views and regression tests.</p></section>
-  <section class="study-section"><h2>Results and evaluation</h2><ul class="study-results"><li>The archived export contains 110,840 rows and 96,478 distinct delivered orders. The original workbook reports about R$15.49 million in item revenue, defined as price plus freight.</li><li>Five SQLite integration tests check delivered-item grain, multiple reviews, payment totals, calendar-date delivery logic, and missing-data recovery.</li><li>The original analysis found an association between faster delivery and higher review scores. The relationship is observational.</li></ul></section>
-  <section class="study-section"><h2>Limitations</h2><p>The historical workbook predates corrections to review joins and delivery calculations. Rebuild the dataset and refresh Excel to obtain revised KPIs. Source CSVs are available from the Olist publisher under its terms.</p></section>
-</div></main>
-  <footer class="shell footer"><span>Abdalrahman Mohammed</span><a href="/">Back to portfolio</a></footer>
+</figure>
+      </section><section class="study-section" id="contribution" aria-labelledby="contribution-heading">
+        <h2 id="contribution-heading">My contribution</h2><p>I built the SQLite analyses, delivered-order KPIs, exploratory notebook and Excel dashboard. The repository includes reproducible CSV ingestion, SQL views and regression tests.</p>
+      </section><section class="study-section" id="results" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results and evaluation</h2><ul class="study-results"><li>The archived export contains 110,840 rows and 96,478 distinct delivered orders. The original workbook reports about R$15.49 million in item revenue, defined as price plus freight.</li><li>Five SQLite integration tests check delivered-item grain, multiple reviews, payment totals, calendar-date delivery logic, and missing-data recovery.</li><li>The original analysis found an association between faster delivery and higher review scores. The relationship is observational.</li></ul>
+      </section><section class="study-section" id="limits" aria-labelledby="limits-heading">
+        <h2 id="limits-heading">Limitations</h2><p>The historical workbook predates corrections to review joins and delivery calculations. Rebuild the dataset and refresh Excel to obtain revised KPIs. Source CSVs are available from the Olist publisher under its terms.</p>
+      </section>
+      <a class="text-link all-projects" href="/#projects">All projects <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</article></main>
+  <footer class="shell footer"><span>Abdalrahman Mohammed</span><a href="/">Portfolio home</a></footer>
 </body>
 </html>
