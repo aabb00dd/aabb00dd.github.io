@@ -80,7 +80,7 @@ test('project categories, case-study links, and historical evidence are consiste
 
   const internship = '/projects/nkt-machine-learning-internship/';
   const sonar = '/projects/sonar-denoising/';
-  for (const route of ['/projects/nkt-computer-vision/', internship, sonar]) {
+  for (const route of ['/projects/nkt-computer-vision/', sonar]) {
     assert.ok(research.includes(`href="${route}"`), route);
     assert.ok(!coursework.includes(`href="${route}"`), route);
   }
@@ -88,12 +88,23 @@ test('project categories, case-study links, and historical evidence are consiste
     .map(match => match[1]);
   assert.equal(cardRoutes.length, projects.length);
   assert.equal(new Set(cardRoutes).size, projects.length);
-  assert.ok(home.includes(`href="${internship}" aria-label="View case study for Machine Learning Intern at NKT"`));
+  assert.ok(!home.includes(`href="${internship}"`));
+  assert.ok(!read('sitemap.xml').includes(internship));
+  const experience = home.split('id="experience">')[1].split('</section>')[0];
+  assert.ok(experience.includes(`class="button button-outline" href="${sonar}" aria-label="View case study for Machine Learning Intern at NKT">View Case Study`));
 
   const sonarPage = read(routeFile(sonar));
   assert.ok(sonarPage.includes('href="https://github.com/aabb00dd/Sonar-Denoising"'));
   assert.ok(sonarPage.includes('src="/assets/sonar-training-loss.webp"'));
+  assert.ok(sonarPage.includes('Completed NKT internship project · Jan – Jun 2026'));
+  assert.ok(sonarPage.includes('approximately 36%'));
   assert.ok(sonarPage.includes('0.0886525') && sonarPage.includes('0.0090045'));
+
+  const legacyPage = read(routeFile(internship));
+  assert.ok(legacyPage.includes(`http-equiv="refresh" content="0; url=${sonar}"`));
+  assert.ok(legacyPage.includes(`rel="canonical" href="${host}${sonar}"`));
+  assert.ok(legacyPage.includes(`href="${sonar}">Open the case study`));
+  assert.doesNotMatch(legacyPage, /study-section|internship evaluation/);
 });
 
 test('hero links lead to project evidence and contact without serving a resume', () => {
@@ -102,6 +113,8 @@ test('hero links lead to project evidence and contact without serving a resume',
   assert.match(home, /href="https:\/\/github\.com\/aabb00dd">GitHub/);
   assert.match(home, /href="https:\/\/www\.linkedin\.com\/in\/abdalrahman-mohammed-987268238\/">LinkedIn/);
   assert.match(home, /href="\/#contact">Contact/);
+  assert.match(home, /<figure class="hero-portrait">\s*<img src="\/assets\/portrait\.webp"/);
+  assert.doesNotMatch(read('style.css'), /\.portrait-frame/);
   assert.ok(!existsSync(join(root, 'cv/index.html')));
   assert.ok(!existsSync(join(root, 'assets/abdalrahman-mohammed-cv.pdf')));
 });

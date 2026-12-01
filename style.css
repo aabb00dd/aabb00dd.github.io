@@ -160,30 +160,10 @@ img { display: block; max-width: 100%; }
 .text-link { min-height: 34px; color: var(--accent); font-size: .9rem; }
 .text-link:hover { color: #e0d9ff; }
 .secondary-link { color: var(--muted); }
-.hero-portrait { justify-self: end; width: min(100%, 228px); }
-.portrait-frame {
-  position: relative;
-  padding: 12px 12px 12px 30px;
-  border: 1px solid var(--line);
-  background-color: var(--surface);
-  background-image: repeating-linear-gradient(90deg, transparent 0 18px, #363247 18px 19px);
-}
-.portrait-frame::before {
-  content: "";
-  position: absolute;
-  right: -1px;
-  bottom: -1px;
-  width: 20px;
-  height: 20px;
-  border-right: 1px solid var(--accent);
-  border-bottom: 1px solid var(--accent);
-}
+.hero-portrait { justify-self: end; width: min(100%, 200px); }
 .hero-portrait img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border: 1px solid #615a75;
 }
 .hero-portrait figcaption {
   padding-top: .52rem;
@@ -328,6 +308,7 @@ img { display: block; max-width: 100%; }
 .timeline article:last-child { padding-bottom: 0; }
 .timeline .position { margin-top: .25rem; font-weight: 700; }
 .timeline .position + p { max-width: 72ch; margin-top: .2rem; color: var(--muted); }
+.timeline .button { margin-top: .5rem; }
 .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1.45rem; }
 .skills-grid div { padding: 0 0 .8rem; border-bottom: 1px solid var(--line); }
 .skills-grid dt { margin-bottom: .17rem; font-weight: 700; }
@@ -465,10 +446,8 @@ img { display: block; max-width: 100%; }
   .hero .actions { margin-top: .94rem; gap: .42rem; }
   .hero .button { padding-inline: .46rem; }
   .hero .button .icon { width: .84em; }
-  .hero-portrait { display: flex; align-items: center; gap: .48rem; width: auto; justify-self: start; }
-  .portrait-frame { padding: 4px 4px 4px 7px; }
-  .portrait-frame::before { width: 7px; height: 7px; }
-  .hero-portrait img { width: 44px; }
+  .hero-portrait { display: flex; align-items: center; gap: .55rem; width: auto; justify-self: start; }
+  .hero-portrait img { width: 49px; }
   .hero-portrait figcaption { padding: 0; text-align: left; }
   .section { padding-block: 35px; }
   .projects { padding-top: 20px; }

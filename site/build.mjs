@@ -158,7 +158,7 @@ function home() {
     </div>
   </div>
   <figure class="hero-portrait">
-    <div class="portrait-frame"><img src="/assets/portrait.webp" alt="Abdalrahman Mohammed" width="400" height="400"></div>
+    <img src="/assets/portrait.webp" alt="Abdalrahman Mohammed" width="400" height="400">
     <figcaption>Karlskrona, Sweden</figcaption>
   </figure>
 </section>
@@ -183,7 +183,7 @@ function home() {
         <h3>${escape(item.organization)}</h3>
         <p class="position">${escape(item.title)}</p>
         <p>${escape(item.description)}</p>
-        ${item.project ? `<a class="text-link" href="${projectPath(item.project)}" aria-label="View case study for ${escape(item.title)} at ${escape(item.organization)}">View case study ${icon('right')}</a>` : ''}
+        ${item.project ? `<a class="${item.projectAction ? 'button button-outline' : 'text-link'}" href="${projectPath(item.project)}" aria-label="View case study for ${escape(item.title)} at ${escape(item.organization)}">${escape(item.projectAction ?? 'View case study')} ${icon('right')}</a>` : ''}
       </div>
     </article>`).join('')}
     </div>
@@ -270,6 +270,27 @@ for (const project of projects) {
     social: project.preview ? `/assets/${project.preview.src}` : undefined,
   }));
 }
+
+const sonarPath = projectPath('sonar-denoising');
+pages.set('projects/nkt-machine-learning-internship/index.html', `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonar Denoising</title>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=${sonarPath}">
+  <link rel="canonical" href="${canonical(sonarPath)}">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell section">
+    <h1>Sonar Denoising</h1>
+    <p><a class="text-link" href="${sonarPath}">Open the case study</a></p>
+  </main>
+</body>
+</html>
+`);
 
 const routes = ['/', ...projects.map(project => projectPath(project.slug))];
 pages.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(path => `  <url><loc>${canonical(path)}</loc></url>`).join('\n')}\n</urlset>\n`);
