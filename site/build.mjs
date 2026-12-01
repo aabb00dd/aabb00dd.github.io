@@ -19,7 +19,7 @@ function nav(home) {
   ];
   return `<header class="site-header">
     <nav class="shell navigation" aria-label="Primary">
-      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home"><span>AM.</span></a>
+      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home">AM<span>.</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
       <ul class="nav-links" id="primary-links">
         ${links.map(([text, path]) => {
@@ -57,7 +57,7 @@ function html({ path, title, description, body, social = '/assets/social.jpg', h
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" content="#101115">
   <link rel="canonical" href="${canonical(path)}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -120,14 +120,17 @@ function repository(project, className) {
 function card(project) {
   const featured = project.group === 'featured';
   const heading = featured ? 'h3' : 'h4';
-  return `<article class="project-card ${project.group}-card">
+  const title = `<p class="project-status">${escape(project.status)}</p><${heading}>${escape(project.title)}</${heading}>`;
+  return `<article class="project-card ${featured ? 'featured-card' : 'project-row'}">
+  ${featured ? `<header class="feature-title">${title}</header>` : ''}
   ${project.preview ? preview(project) : diagram(project)}
   <div class="card-body">
-    <p class="project-status">${escape(project.status)}</p>
-    <${heading}>${escape(project.title)}</${heading}>
+    ${featured ? '' : title}
     <p class="card-summary">${escape(project.summary)}</p>
-    ${metric(project, 'card-metric')}
     ${stackList(project.stack.slice(0, 4))}
+  </div>
+  <div class="card-evidence">
+    ${metric(project, 'card-metric')}
     <div class="card-links">
       <a class="text-link" href="${projectPath(project.slug)}" aria-label="View case study for ${escape(project.title)}">View case study ${icon('right')}</a>
       ${repository(project, 'text-link secondary-link')}
@@ -144,35 +147,34 @@ function home() {
   return `
 <section class="hero shell" aria-labelledby="name">
   <div class="hero-copy">
-    <p class="availability">Graduating ${person.graduation} · Open to graduate and junior roles</p>
-    <h1 id="name">${person.name}</h1>
     <p class="role">${escape(person.title)}</p>
+    <h1 id="name">${person.name}</h1>
     <p class="intro">I build reproducible ML pipelines and serve models through tested APIs and containers. In my final year at BTH, I’m researching industrial computer vision with NKT.</p>
+    <p class="availability">Graduating ${person.graduation} · Open to graduate and junior engineering roles</p>
     <div class="actions">
       <a class="button button-primary" href="#projects">View projects ${icon('down')}</a>
       <a class="button button-outline" href="${person.github}">GitHub ${icon('external')}</a>
-      <a class="text-link hero-contact" href="#contact">Contact ${icon('right')}</a>
+      <a class="button button-outline" href="${person.linkedin}">LinkedIn ${icon('external')}</a>
     </div>
   </div>
   <figure class="hero-portrait">
-    <img src="/assets/portrait.webp" alt="Abdalrahman Mohammed" width="400" height="400">
+    <div class="portrait-frame"><img src="/assets/portrait.webp" alt="Abdalrahman Mohammed" width="400" height="400"></div>
     <figcaption>Karlskrona, Sweden</figcaption>
   </figure>
 </section>
-<section class="shell section" id="projects">
+<section class="shell section projects" id="projects">
   <div class="section-title"><h2>Featured projects</h2></div>
   <div class="featured-list">${cards('featured')}</div>
-  <div class="project-group">
-    <div class="section-title"><h3>BTH Engineering Coursework</h3><a class="text-link" href="${coursework}">Coursework repository ${icon('external')}</a></div>
-    <div class="card-grid">${cards('coursework')}</div>
-  </div>
-  <div class="project-group">
-    <div class="section-title"><h3>Applied research and industry work</h3></div>
-    <div class="card-grid research-grid">${cards('research')}</div>
-  </div>
+  <section class="project-group">
+    <div class="group-title"><h3>BTH engineering coursework</h3><a class="text-link" href="${coursework}">Coursework repository ${icon('external')}</a></div>
+    <div class="project-list">${cards('coursework')}</div>
+  </section>
+  <section class="project-group">
+    <div class="group-title"><h3>Applied research and industry work</h3></div>
+    <div class="project-list">${cards('research')}</div>
+  </section>
 </section>
-<section class="experience-band" id="experience">
-  <div class="shell section">
+<section class="shell section content-section" id="experience">
     <div class="section-title"><h2>Experience</h2></div>
     <div class="timeline">
     ${experiences.map(item => `<article>
@@ -185,26 +187,23 @@ function home() {
       </div>
     </article>`).join('')}
     </div>
-  </div>
 </section>
-<section class="shell section" id="skills">
-  <div class="section-title"><h2>Technical skills</h2></div>
+<section class="shell section content-section" id="skills">
+  <div class="section-title"><h2>Technical expertise</h2></div>
   <dl class="skills-grid">${skills.map(([name, list]) => `<div><dt>${escape(name)}</dt><dd>${escape(list)}</dd></div>`).join('')}</dl>
 </section>
-<section class="shell section about" id="about">
-  <div class="section-title"><h2>About</h2></div>
-  <div>
+<section class="shell section content-section about" id="about">
+  <div class="section-title"><h2>Education &amp; background</h2></div>
+  <div class="about-copy">
     <p>I’m completing an M.Sc. in Engineering specializing in Artificial Intelligence and Machine Learning at Blekinge Institute of Technology. I expect to graduate in June 2027.</p>
     <p>My current interests include industrial inspection, reproducible ML evaluation, and retrieval-augmented generation, especially how to evaluate retrieval quality and when an answer should abstain.</p>
     <h3>Certifications</h3>
     <ul class="certificates">${certificates.map(([name, url]) => `<li><a class="text-link" href="${url}">${escape(name)}</a> · 2026</li>`).join('')}</ul>
   </div>
 </section>
-<section class="shell section" id="contact">
-  <div class="contact-panel">
-    <div><h2>Get in touch</h2><p>Open to graduate and junior roles in AI, machine learning, data, and software engineering from June 2027.</p></div>
-    <div class="actions"><a class="button button-primary" href="${contact}">Email me</a><a class="button button-outline" href="${person.linkedin}">LinkedIn</a><a class="button button-outline" href="${person.github}">GitHub</a></div>
-  </div>
+<section class="shell section contact-panel" id="contact">
+  <div><h2>Get in touch</h2><p>Open to graduate and junior roles in AI, machine learning, data, and software engineering from June 2027.</p></div>
+  <div class="actions"><a class="button button-primary" href="${contact}">Email me</a><a class="button button-outline" href="${person.linkedin}">LinkedIn</a><a class="button button-outline" href="${person.github}">GitHub</a></div>
 </section>`;
 }
 
@@ -229,23 +228,24 @@ function study(project) {
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <ol><li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li aria-current="page">${escape(project.title)}</li></ol>
   </nav>
-  <header class="study-heading">
-    <div>
+  <div class="study-layout">
+    <header class="study-heading">
       <p class="project-status">${escape(project.status)}${project.period ? ` · ${escape(project.period)}` : ''}</p>
       <h1>${escape(project.title)}</h1>
       <p class="intro">${escape(project.summary)}</p>
       ${stackList(project.stack)}
       ${repository(project, 'button button-outline')}
-    </div>
-    ${metric(project, 'study-metric')}
-  </header>
-  <div class="study-layout">
+      ${metric(project, 'study-metric')}
+    </header>
     <nav class="study-nav" aria-label="On this page">
       <p>On this page</p>
       <ul>${studySections.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join('')}</ul>
     </nav>
     <div class="study-content">
-      ${project.preview ? `<figure class="study-image">${image(project.preview, false)}<figcaption>${escape(project.preview.caption)}</figcaption></figure>` : ''}
+      ${project.preview ? `<figure class="study-image">
+        <a href="/assets/${project.preview.src}" aria-label="Open full-size preview for ${escape(project.title)}">${image(project.preview, false)}</a>
+        <figcaption>${escape(project.preview.caption)}</figcaption>
+      </figure>` : ''}
       ${studySections.map(([id, title]) => `<section class="study-section" id="${id}" aria-labelledby="${id}-heading">
         <h2 id="${id}-heading">${title}</h2>${sectionContent[id]}
       </section>`).join('')}

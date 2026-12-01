@@ -68,7 +68,8 @@ test('hero links lead to project evidence and contact without serving a resume',
   const home = read('index.html');
   assert.match(home, /href="#projects">View projects/);
   assert.match(home, /href="https:\/\/github\.com\/aabb00dd">GitHub/);
-  assert.match(home, /href="#contact">Contact/);
+  assert.match(home, /href="https:\/\/www\.linkedin\.com\/in\/abdalrahman-mohammed-987268238\/">LinkedIn/);
+  assert.match(home, /href="\/#contact">Contact/);
   assert.ok(!existsSync(join(root, 'cv/index.html')));
   assert.ok(!existsSync(join(root, 'assets/abdalrahman-mohammed-cv.pdf')));
 });

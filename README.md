@@ -8,7 +8,7 @@ Project-first portfolio for an M.Sc. in Engineering student at Blekinge Institut
 
 ## Stack and structure
 
-The portfolio uses static HTML, CSS, and a small JavaScript menu. A Node.js build generates complete pages, including case studies that support direct navigation on GitHub Pages.
+The portfolio uses static HTML, CSS, and a small navigation script. The dark editorial layout uses sourced project previews and a shared case-study template. A Node.js build generates complete pages, including case studies that support direct navigation on GitHub Pages.
 
 | Path | Purpose |
 | --- | --- |
@@ -45,4 +45,4 @@ GitHub Pages serves the committed static files from the repository root. The cur
 
 ## Evidence and attribution
 
-Project previews are optimized copies of assets from the [Movie MLOps repository](https://github.com/aabb00dd/Movie-Revenue-Prediction-MLOps-Pipeline), the [Olist analytics repository](https://github.com/aabb00dd/ecommerce-customer-sales-dashboard), and the [BTH coursework repository](https://github.com/aabb00dd/BTH-Engineering-Coursework). Those repositories provide original authorship, project licenses, and dataset terms. The site uses the existing portfolio portrait. Manrope is self-hosted under the [SIL Open Font License](assets/manrope-OFL.txt).
+Project previews are optimized copies of assets from the [Movie MLOps repository](https://github.com/aabb00dd/Movie-Revenue-Prediction-MLOps-Pipeline), the [Olist analytics repository](https://github.com/aabb00dd/ecommerce-customer-sales-dashboard), and the [BTH coursework repository](https://github.com/aabb00dd/BTH-Engineering-Coursework). Those repositories provide original authorship, project licenses, and dataset terms. The site uses the existing portfolio portrait. Space Grotesk is self-hosted under the [SIL Open Font License](assets/space-grotesk-OFL.txt).
