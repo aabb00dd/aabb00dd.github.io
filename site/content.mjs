@@ -157,6 +157,7 @@ export const projects = [
     stack: ['Python', 'OpenCV', 'scikit-image', 'scikit-learn', 'PyTorch'],
     metric: ['≈36%', 'lower average Speckle Index with a classical filter in the internship evaluation'],
     repo: `${person.github}/Sonar-Denoising`,
+    showRepoOnCard: false,
     preview: {
       src: 'sonar-training-loss.webp', width: 1024, height: 512,
       alt: 'Across 22 image folders, median masked training MSE fell from 0.0886525 at epoch one to 0.0090045 at epoch ten.',

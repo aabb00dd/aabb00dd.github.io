@@ -88,10 +88,11 @@ test('project categories, case-study links, and historical evidence are consiste
     .map(match => match[1]);
   assert.equal(cardRoutes.length, projects.length);
   assert.equal(new Set(cardRoutes).size, projects.length);
+  assert.ok(!research.includes('href="https://github.com/aabb00dd/Sonar-Denoising"'));
   assert.ok(!home.includes(`href="${internship}"`));
   assert.ok(!read('sitemap.xml').includes(internship));
   const experience = home.split('id="experience">')[1].split('</section>')[0];
-  assert.ok(experience.includes(`class="button button-outline" href="${sonar}" aria-label="View case study for Machine Learning Intern at NKT">View Case Study`));
+  assert.ok(experience.includes(`class="text-link" href="${sonar}" aria-label="View case study for Machine Learning Intern at NKT">View case study`));
 
   const sonarPage = read(routeFile(sonar));
   assert.ok(sonarPage.includes('href="https://github.com/aabb00dd/Sonar-Denoising"'));

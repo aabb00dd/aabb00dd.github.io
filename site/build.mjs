@@ -133,7 +133,7 @@ function card(project) {
     ${metric(project, 'card-metric')}
     <div class="card-links">
       <a class="text-link" href="${projectPath(project.slug)}" aria-label="View case study for ${escape(project.title)}">View case study ${icon('right')}</a>
-      ${repository(project, 'text-link secondary-link')}
+      ${project.showRepoOnCard === false ? '' : repository(project, 'text-link secondary-link')}
     </div>
   </div>
 </article>`;
