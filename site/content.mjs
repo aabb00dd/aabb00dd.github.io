@@ -218,7 +218,6 @@ export const experiences = [
     period: 'Jan – Jun 2026',
     description: 'Developed Sonar Denoising, a reproducible Python pipeline for industrial imaging, and benchmarked classical and learned denoisers.',
     project: 'sonar-denoising',
-    projectAction: 'View Case Study',
   },
   {
     organization: 'Blekinge Institute of Technology',
