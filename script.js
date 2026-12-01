@@ -1,8 +1,5 @@
 const toggle = document.querySelector('.nav-toggle');
 const links = document.querySelector('#primary-links');
-const year = document.querySelector('#year');
-
-year.textContent = new Date().getFullYear();
 
 function setMenuOpen(open) {
   links.classList.toggle('open', open);
@@ -17,11 +14,16 @@ links.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (link && links.classList.contains('open')) {
     setMenuOpen(false);
-    const destination = document.getElementById(link.hash.slice(1));
-    if (destination) {
-      destination.setAttribute('tabindex', '-1');
-      destination.focus({ preventScroll: true });
+    const target = new URL(link.href, location.href);
+    if (target.pathname === location.pathname && target.hash) {
+      const destination = document.getElementById(target.hash.slice(1));
+      if (destination) {
+        destination.setAttribute('tabindex', '-1');
+        destination.focus({ preventScroll: true });
+        return;
+      }
     }
+    toggle.focus();
   }
 });
 

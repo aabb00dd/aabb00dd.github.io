@@ -19,5 +19,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
-      - run: node --check script.js
-      - run: node --test
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: git diff --exit-code

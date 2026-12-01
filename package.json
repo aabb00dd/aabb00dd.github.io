@@ -1,0 +1,11 @@
+{
+  "name": "abdalrahman-mohammed-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "check": "node --check script.js && node site/build.mjs --check",
+    "test": "node --test"
+  }
+}

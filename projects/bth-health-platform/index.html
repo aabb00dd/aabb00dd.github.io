@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health Platform | Abdalrahman Mohammed</title>
+  <meta name="description" content="A full-stack learning platform that generates, grades, and records dosage calculation exercises.">
+  <meta name="theme-color" content="#f7f5ef">
+  <link rel="canonical" href="https://aabb00dd.github.io/projects/bth-health-platform/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Health Platform | Abdalrahman Mohammed">
+  <meta property="og:description" content="A full-stack learning platform that generates, grades, and records dosage calculation exercises.">
+  <meta property="og:url" content="https://aabb00dd.github.io/projects/bth-health-platform/">
+  <meta property="og:site_name" content="Abdalrahman Mohammed">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://aabb00dd.github.io/assets/health-platform.webp">
+  <meta property="og:image:alt" content="Health Platform | Abdalrahman Mohammed">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script defer src="/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header">
+    <nav class="shell navigation" aria-label="Primary">
+      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home">AM<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
+      <ul class="nav-links" id="primary-links">
+        <li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li>
+        <li><a class="button button-outline nav-cv" href="/assets/abdalrahman-mohammed-cv.pdf" download>Download CV</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+<div class="shell study">
+  <a class="text-link back-link" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+  <header class="study-heading">
+    <p class="project-status">Completed BTH team coursework</p>
+    <h1>Health Platform</h1>
+    <p class="intro">A full-stack learning platform that generates, grades, and records dosage calculation exercises.</p>
+    <ul class="tags" aria-label="Technologies"><li>React</li><li>Express</li><li>SQLite</li><li>Vitest</li><li>Jest</li></ul>
+    <a href="https://github.com/aabb00dd/BTH-Engineering-Coursework/tree/main/Javascript/bth-health-platform" class="button button-outline">View repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>
+  </header>
+  <p class="study-metric"><strong>151</strong> passing automated tests across the app</p>
+  <figure class="study-image"><img src="/assets/health-platform.webp" width="1100" height="710" alt="The Swedish-language BTH Health Platform sign-in screen." decoding="async"><figcaption>Screenshot of the locally running coursework interface.</figcaption></figure>
+  <section class="study-section"><h2>The problem</h2><p>Give learners a structured way to practice dosage calculations, receive immediate feedback, and review their attempts.</p></section>
+  <section class="study-section"><h2>Technical approach</h2><div><p>A React interface requests exercises from Express, submits the numeric answer and unit, and displays the feedback. SQLite persists activity. The Vite build and isolated API checks use local development configuration.</p><figure class="diagram">
+  <figcaption>System architecture</figcaption>
+  <ol><li>React practice view</li><li>Express API</li><li>Exercise generation and grading</li><li>SQLite attempt history</li></ol>
+</figure></div></section>
+  <section class="study-section"><h2>My contribution</h2><p>I led the coursework project and contributed frontend development. The project README credits each teammate’s role.</p></section>
+  <section class="study-section"><h2>Results and evaluation</h2><ul class="study-results"><li>149 backend tests and two frontend tests passed alongside ESLint and a Vite production build.</li><li>A local API smoke test generated and graded a seeded exercise through the development proxy.</li></ul></section>
+  <section class="study-section"><h2>Limitations</h2><p>The app is a local educational prototype. A shared deployment would need server-side user authentication and authorization. The project documentation describes the Microsoft Entra configuration separately.</p></section>
+</div></main>
+  <footer class="shell footer"><span>Abdalrahman Mohammed</span><a href="/">Back to portfolio</a></footer>
+</body>
+</html>

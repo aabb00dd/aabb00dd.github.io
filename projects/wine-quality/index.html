@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wine Quality Classification | Abdalrahman Mohammed</title>
+  <meta name="description" content="A controlled comparison of scikit-learn classification pipelines with and without training-fold resampling.">
+  <meta name="theme-color" content="#f7f5ef">
+  <link rel="canonical" href="https://aabb00dd.github.io/projects/wine-quality/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:title" content="Wine Quality Classification | Abdalrahman Mohammed">
+  <meta property="og:description" content="A controlled comparison of scikit-learn classification pipelines with and without training-fold resampling.">
+  <meta property="og:url" content="https://aabb00dd.github.io/projects/wine-quality/">
+  <meta property="og:site_name" content="Abdalrahman Mohammed">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://aabb00dd.github.io/assets/wine-evaluation.webp">
+  <meta property="og:image:alt" content="Wine Quality Classification | Abdalrahman Mohammed">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script defer src="/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header">
+    <nav class="shell navigation" aria-label="Primary">
+      <a class="brand" href="/" aria-label="AM. Abdalrahman Mohammed home">AM<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
+      <ul class="nav-links" id="primary-links">
+        <li><a href="/">Home</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Contact</a></li>
+        <li><a class="button button-outline nav-cv" href="/assets/abdalrahman-mohammed-cv.pdf" download>Download CV</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+<div class="shell study">
+  <a class="text-link back-link" href="/#projects"><span aria-hidden="true">←</span> All projects</a>
+  <header class="study-heading">
+    <p class="project-status">Completed BTH coursework</p>
+    <h1>Wine Quality Classification</h1>
+    <p class="intro">A controlled comparison of scikit-learn classification pipelines with and without training-fold resampling.</p>
+    <ul class="tags" aria-label="Technologies"><li>scikit-learn</li><li>imbalanced-learn</li><li>Python</li><li>Jupyter</li></ul>
+    <a href="https://github.com/aabb00dd/BTH-Engineering-Coursework/tree/main/Python/machine-learning/wine-quality" class="button button-outline">View repository <span class="arrow-diagonal" aria-hidden="true">→</span></a>
+  </header>
+  <p class="study-metric"><strong>70.3%</strong> holdout accuracy without SMOTE in the rerun</p>
+  <figure class="study-image"><img src="/assets/wine-evaluation.webp" width="1046" height="462" alt="Bar chart comparing holdout accuracy of 70.3% without SMOTE and 66.9% with SMOTE." decoding="async"><figcaption>Accuracy comparison generated from the documented local rerun.</figcaption></figure>
+  <section class="study-section"><h2>The problem</h2><p>Test whether training-fold resampling improves holdout performance on red wine quality labels.</p></section>
+  <section class="study-section"><h2>Technical approach</h2><div><p>The notebook compares Random Forest and SVM pipelines. Scaling and optional SMOTE occur within training folds. The pipelines are refit on the training set and scored on a common holdout.</p><figure class="diagram">
+  <figcaption>System architecture</figcaption>
+  <ol><li>UCI red wine data</li><li>Train and holdout split</li><li>Fold-local scaling and optional SMOTE</li><li>Model selection</li><li>Common holdout evaluation</li></ol>
+</figure></div></section>
+  <section class="study-section"><h2>My contribution</h2><p>The coursework notebook and its documentation provide the experimental implementation and source attribution.</p></section>
+  <section class="study-section"><h2>Results and evaluation</h2><ul class="study-results"><li>The local rerun measured 70.3% holdout accuracy without SMOTE and 66.9% with SMOTE. In this experiment, resampling lowered overall holdout accuracy.</li></ul></section>
+  <section class="study-section"><h2>Limitations</h2><p>The comparison uses one dataset and one documented split. Class-level metrics and repeated splits would help establish whether the aggregate result conceals improvements on minority classes.</p></section>
+</div></main>
+  <footer class="shell footer"><span>Abdalrahman Mohammed</span><a href="/">Back to portfolio</a></footer>
+</body>
+</html>
