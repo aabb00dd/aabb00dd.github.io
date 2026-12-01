@@ -64,6 +64,38 @@ test('each case study is published and indexed with its documented evidence', as
   assert.ok(existsSync(join(root, 'assets/social.jpg')));
 });
 
+test('project categories, case-study links, and historical evidence are consistent', async () => {
+  const { projects } = await import('../site/content.mjs');
+  const home = read('index.html');
+  const coursework = home.split('aria-labelledby="coursework-heading">')[1].split('</section>')[0];
+  const research = home.split('aria-labelledby="industry-work-heading">')[1].split('</section>')[0];
+  assert.equal(new Set(projects.map(project => project.slug)).size, projects.length);
+
+  const facialRoute = '/projects/facial-robustness/';
+  assert.ok(coursework.includes(`href="${facialRoute}"`));
+  assert.ok(!research.includes(`href="${facialRoute}"`));
+  const facial = read(routeFile(facialRoute));
+  assert.match(facial, /<title>Adversarial Vulnerabilities in Facial Recognition Systems<\/title>/);
+  assert.ok(facial.includes('href="https://github.com/aabb00dd/Adversarial-Vulnerabilities-in-Facial-Recognition-Systems"'));
+
+  const internship = '/projects/nkt-machine-learning-internship/';
+  const sonar = '/projects/sonar-denoising/';
+  for (const route of ['/projects/nkt-computer-vision/', internship, sonar]) {
+    assert.ok(research.includes(`href="${route}"`), route);
+    assert.ok(!coursework.includes(`href="${route}"`), route);
+  }
+  const cardRoutes = [...home.matchAll(/<div class="card-links">\s*<a class="text-link" href="([^"]+)"/g)]
+    .map(match => match[1]);
+  assert.equal(cardRoutes.length, projects.length);
+  assert.equal(new Set(cardRoutes).size, projects.length);
+  assert.ok(home.includes(`href="${internship}" aria-label="View case study for Machine Learning Intern at NKT"`));
+
+  const sonarPage = read(routeFile(sonar));
+  assert.ok(sonarPage.includes('href="https://github.com/aabb00dd/Sonar-Denoising"'));
+  assert.ok(sonarPage.includes('src="/assets/sonar-training-loss.webp"'));
+  assert.ok(sonarPage.includes('0.0886525') && sonarPage.includes('0.0090045'));
+});
+
 test('hero links lead to project evidence and contact without serving a resume', () => {
   const home = read('index.html');
   assert.match(home, /href="#projects">View projects/);

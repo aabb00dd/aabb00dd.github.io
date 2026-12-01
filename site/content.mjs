@@ -9,6 +9,7 @@ export const person = {
 };
 
 const bth = `${person.github}/BTH-Engineering-Coursework`;
+const sonarSource = 'https://raw.githubusercontent.com/aabb00dd/Sonar-Denoising/94dd6bb9a71e0b17329d273c05fca4b72f706dd5';
 export const coursework = bth;
 
 export const projects = [
@@ -110,6 +111,27 @@ export const projects = [
     limits: 'The comparison uses one dataset and one documented split. Class-level metrics and repeated splits would help establish whether the aggregate result conceals improvements on minority classes.',
   },
   {
+    slug: 'facial-robustness',
+    group: 'coursework',
+    title: 'Adversarial Vulnerabilities in Facial Recognition Systems',
+    status: 'Completed BTH security coursework',
+    period: 'Oct 2025 – Jan 2026',
+    summary: 'A controlled study of clean accuracy and adversarial robustness in two ResNet facial identity classifiers.',
+    stack: ['PyTorch', 'Torchvision', 'ResNet', 'Adversarial Robustness Toolbox'],
+    metric: ['95.63%', 'historical ResNet-101 clean test accuracy'],
+    repo: `${person.github}/Adversarial-Vulnerabilities-in-Facial-Recognition-Systems`,
+    diagramTitle: 'Experiment overview',
+    diagram: ['Closed-set data split', 'ResNet transfer learning', 'Clean and perturbed evaluation', 'Defense comparison'],
+    problem: 'Test whether clean accuracy predicts model robustness in a closed-set facial identity classification task.',
+    approach: 'The study used PyTorch and Torchvision transfer learning to fine-tune ResNet-18 and ResNet-101. The report describes 183 identities and an 80/10/10 train, validation, and test split. The notebook uses the Adversarial Robustness Toolbox and compares an undefended baseline, feature squeezing, and adversarial training.',
+    contribution: 'I fine-tuned both ResNet classifiers and contributed to the robustness comparison and defense evaluation for this BTH coursework project.',
+    results: [
+      'The original held-out clean accuracy was 92.35% for ResNet-18 and 95.63% for ResNet-101.',
+      'In the documented digital patch condition, ResNet-101 misclassification was 95.08% without a defense, 8.20% with feature squeezing, and 3.28% with adversarial training.',
+    ],
+    limits: 'These historical results describe one closed-set coursework setup. The eight-image physical evaluation and limited random-seed evidence constrain generalization to real verification systems. The precise split needs a manifest for independent reproduction.',
+  },
+  {
     slug: 'nkt-computer-vision',
     group: 'research',
     title: 'Industrial Computer Vision at NKT',
@@ -126,25 +148,53 @@ export const projects = [
     limits: 'The public overview covers the research question and planned evaluation. Company data, equipment details, images, and source code stay within the project.',
   },
   {
-    slug: 'facial-robustness',
+    slug: 'nkt-machine-learning-internship',
     group: 'research',
-    title: 'Facial Recognition Robustness',
-    status: 'Completed BTH security coursework',
-    period: 'Oct 2025 – Jan 2026',
-    summary: 'An experimental comparison of clean accuracy and model robustness for two ResNet classifiers.',
-    stack: ['PyTorch', 'Torchvision', 'ResNet', 'Model evaluation'],
-    metric: ['95.63%', 'historical ResNet-101 clean test accuracy'],
-    repo: `${bth}/tree/main/Python/deep-learning/facial-recognition-robustness`,
-    diagramTitle: 'Experiment overview',
-    diagram: ['Closed-set test data', 'ResNet-18 and ResNet-101', 'Clean and perturbed evaluation', 'Defense comparison'],
-    problem: 'Evaluate how much clean accuracy reveals about the robustness of a closed-set facial identity classifier.',
-    approach: 'The study compared ResNet-18 and ResNet-101 on clean and perturbed inputs and evaluated defenses including adversarial training. The coursework report documents the study.',
-    contribution: 'I fine-tuned both PyTorch classifiers and contributed to the robustness comparison and defense evaluation.',
+    title: 'Machine Learning Internship — NKT',
+    status: 'Completed internship',
+    period: 'Jan – Jun 2026',
+    summary: 'Benchmarked classical and learned denoisers for industrial imaging at NKT.',
+    stack: ['Python', 'Computer vision', 'Dictionary learning', 'Self-supervised U-Net'],
+    metric: ['≈36%', 'lower average Speckle Index in the internship evaluation'],
+    diagramTitle: 'Denoising evaluation workflow',
+    diagram: ['Industrial image inputs', 'Reproducible preprocessing', 'Classical and learned denoisers', 'Image quality and structure evaluation'],
+    problem: 'Reduce speckle in industrial images while preserving structures needed for inspection. This completed internship evaluated denoising methods. The ongoing master’s thesis investigates surface defect detection.',
+    approach: 'I built a repeatable Python workflow for preprocessing the imaging inputs and benchmarking nine denoising methods. The comparison included adaptive filtering, dictionary learning, and a self-supervised U-Net. Evaluation covered noise reduction, image quality, and structure preservation so that a smoother output could be assessed alongside its remaining detail.',
+    contribution: 'I developed the image-processing workflow, ran the method comparison, and presented trade-offs and recommendations to NKT engineers. The work strengthened my skills in reproducible preprocessing, comparative evaluation, and communicating results to engineering stakeholders.',
     results: [
-      'The coursework report recorded clean test accuracy of 92.35% for ResNet-18 and 95.63% for ResNet-101.',
-      'For the evaluated ResNet-101 digital patch condition, the report measured 95.08% misclassification before adversarial training and 3.28% afterward.',
+      'The internship record covers 22 industrial imaging datasets and nine classical and deep-learning methods.',
+      'One classical filtering approach reduced the average Speckle Index by approximately 36% in the internship evaluation.',
     ],
-    limits: 'These are historical results from a closed-set coursework experiment. The limited physical evaluation and dataset constrain generalization to real verification systems. The case study uses the BTH report page as its evidence link.',
+    limits: 'The public results are summary figures from the internship record. Imaging data, acquisition details, feature definitions, per-method results, and reproducibility inputs remain with NKT.',
+  },
+  {
+    slug: 'sonar-denoising',
+    group: 'research',
+    title: 'Sonar Denoising',
+    status: 'Collaborative notebook project',
+    summary: 'A patch-based pipeline comparing classical, dictionary-learning, and self-supervised sonar image denoisers.',
+    stack: ['Python', 'OpenCV', 'scikit-image', 'scikit-learn', 'PyTorch'],
+    metric: ['22', 'image folders in the archived training run'],
+    repo: `${person.github}/Sonar-Denoising`,
+    preview: {
+      src: 'sonar-training-loss.webp', width: 1024, height: 512,
+      alt: 'Across 22 image folders, median masked training MSE fell from 0.0886525 at epoch one to 0.0090045 at epoch ten.',
+      caption: 'Median masked training loss from an archived ten-epoch run across 22 image folders.',
+    },
+    sources: [
+      ['Pipeline README', `${sonarSource}/README.md`],
+      ['Archived training log', `${sonarSource}/loss%20res`],
+    ],
+    diagramTitle: 'Notebook pipeline',
+    diagram: ['Grayscale images', 'Overlapping patches', 'Patch features and denoising', 'Blended reconstruction', 'Tile-based ENL and SI'],
+    problem: 'Compare approaches to reducing speckle in sonar images while retaining useful structure, and connect patch-level outputs to full-image evaluation.',
+    approach: 'The notebooks convert inputs to grayscale and extract overlapping 256 × 256 patches. They standardize intensity, Sobel edge, and GLCM texture features for K-means clustering. Denoising paths include classical filters, K-SVD-style and mini-batch dictionary learning, and a self-supervised masked U-Net. Overlap blending reconstructs the image outputs for comparison.',
+    contribution: 'I contributed the original-image speckle summaries, prototype structure and contrast checks, and logging for the 22-image training run. The denoising notebooks were developed collaboratively.',
+    results: [
+      'The evaluation cells summarize two tile-based speckle measures, Equivalent Number of Looks (ENL) and Speckle Index (SI), and provide comparisons of reconstructed outputs.',
+      'Across the 22 image folders in the archived ten-epoch run, median masked training MSE was 0.0886525 at epoch one and 0.0090045 at epoch ten. This earlier run records training behavior. The current notebook configures 30 epochs, and held-out denoising quality requires a separate evaluation.',
+    ],
+    limits: 'The repository contains notebook code, baseline summaries, and training logs. Confirmed release rights for source images and a scored set of denoised outputs are unavailable. A held-out image comparison with a structure-preservation measure would help distinguish denoising from smoothing.',
   },
   {
     slug: 'industrial-software',
@@ -160,7 +210,7 @@ export const projects = [
     problem: 'Support project preparation, task assignment, and deadline tracking in an industrial customer workflow.',
     approach: 'The team develops a web application with a React and TypeScript frontend. Git and Docker support collaborative development, and the system uses Microsoft Azure and REST integrations.',
     contribution: 'I develop frontend features for project views, task assignments, and deadline tracking. I also contribute to integration and testing in the Agile team.',
-    results: ['The project remains in progress. The scope of my contributions is documented in my CV. Customer usage and deployment metrics are unavailable publicly.'],
+    results: ['The project remains in progress. Customer usage and deployment metrics are unavailable publicly.'],
     limits: 'This overview covers my contribution and public project scope. Source code, customer data, and internal deployment details are private.',
   },
 ];
@@ -185,6 +235,7 @@ export const experiences = [
     title: 'Machine Learning Intern',
     period: 'Jan – Jun 2026',
     description: 'Built a reproducible Python computer vision pipeline and benchmarked nine classical and deep learning denoising methods across 22 industrial imaging datasets. A classical filter reduced average Speckle Index by approximately 36% in the internship evaluation.',
+    project: 'nkt-machine-learning-internship',
   },
   {
     organization: 'Blekinge Institute of Technology',

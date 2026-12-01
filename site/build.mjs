@@ -165,12 +165,12 @@ function home() {
 <section class="shell section projects" id="projects">
   <div class="section-title"><h2>Featured projects</h2></div>
   <div class="featured-list">${cards('featured')}</div>
-  <section class="project-group">
-    <div class="group-title"><h3>BTH engineering coursework</h3><a class="text-link" href="${coursework}">Coursework repository ${icon('external')}</a></div>
+  <section class="project-group" aria-labelledby="coursework-heading">
+    <div class="group-title"><h3 id="coursework-heading">BTH Engineering Coursework</h3><a class="text-link" href="${coursework}">Coursework repository ${icon('external')}</a></div>
     <div class="project-list">${cards('coursework')}</div>
   </section>
-  <section class="project-group">
-    <div class="group-title"><h3>Applied research and industry work</h3></div>
+  <section class="project-group" aria-labelledby="industry-work-heading">
+    <div class="group-title"><h3 id="industry-work-heading">Applied Research and Industry Work</h3></div>
     <div class="project-list">${cards('research')}</div>
   </section>
 </section>
@@ -183,7 +183,7 @@ function home() {
         <h3>${escape(item.organization)}</h3>
         <p class="position">${escape(item.title)}</p>
         <p>${escape(item.description)}</p>
-        ${item.project ? `<a class="text-link" href="${projectPath(item.project)}">View ${escape(item.organization)} case study ${icon('right')}</a>` : ''}
+        ${item.project ? `<a class="text-link" href="${projectPath(item.project)}" aria-label="View case study for ${escape(item.title)} at ${escape(item.organization)}">View case study ${icon('right')}</a>` : ''}
       </div>
     </article>`).join('')}
     </div>
@@ -216,11 +216,12 @@ const studySections = [
 ];
 
 function study(project) {
+  const sources = project.sources?.map(([label, url]) => `<a class="text-link" href="${escape(url)}">${escape(label)} ${icon('external')}</a>`).join(' · ');
   const sectionContent = {
     problem: `<p>${escape(project.problem)}</p>`,
     approach: `<p>${escape(project.approach)}</p>${diagram(project)}`,
     contribution: `<p>${escape(project.contribution)}</p>`,
-    results: `<ul class="study-results">${project.results.map(result => `<li>${escape(result)}</li>`).join('')}</ul>`,
+    results: `<ul class="study-results">${project.results.map(result => `<li>${escape(result)}</li>`).join('')}</ul>${sources ? `<p>${sources}</p>` : ''}`,
     limits: `<p>${escape(project.limits)}</p>`,
   };
   return `
@@ -262,8 +263,9 @@ pages.set('index.html', html({
 }));
 
 for (const project of projects) {
+  const brandedTitle = `${project.title} | ${person.name}`;
   pages.set(`projects/${project.slug}/index.html`, html({
-    path: projectPath(project.slug), title: `${project.title} | ${person.name}`,
+    path: projectPath(project.slug), title: brandedTitle.length <= 70 ? brandedTitle : project.title,
     description: project.summary, body: study(project),
     social: project.preview ? `/assets/${project.preview.src}` : undefined,
   }));

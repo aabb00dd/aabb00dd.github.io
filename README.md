@@ -46,3 +46,9 @@ GitHub Pages serves the committed static files from the repository root. The cur
 ## Evidence and attribution
 
 Project previews are optimized copies of assets from the [Movie MLOps repository](https://github.com/aabb00dd/Movie-Revenue-Prediction-MLOps-Pipeline), the [Olist analytics repository](https://github.com/aabb00dd/ecommerce-customer-sales-dashboard), and the [BTH coursework repository](https://github.com/aabb00dd/BTH-Engineering-Coursework). Those repositories provide original authorship, project licenses, and dataset terms. The site uses the existing portfolio portrait. Space Grotesk is self-hosted under the [SIL Open Font License](assets/space-grotesk-OFL.txt).
+
+## Applied research and security coursework
+
+- [Machine Learning Internship at NKT](projects/nkt-machine-learning-internship/) summarizes the completed industrial imaging benchmark using the authorized internship record.
+- [Sonar Denoising](projects/sonar-denoising/) draws its comparison chart from the [archived ten-epoch run](https://raw.githubusercontent.com/aabb00dd/Sonar-Denoising/94dd6bb9a71e0b17329d273c05fca4b72f706dd5/loss%20res). Each point is the median masked training MSE across 22 image folders.
+- [Adversarial Vulnerabilities in Facial Recognition Systems](projects/facial-robustness/) links to the [standalone coursework repository](https://github.com/aabb00dd/Adversarial-Vulnerabilities-in-Facial-Recognition-Systems) for methodology and historical results.
