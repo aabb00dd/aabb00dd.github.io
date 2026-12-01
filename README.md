@@ -49,5 +49,5 @@ Project previews are optimized copies of assets from the [Movie MLOps repository
 
 ## Applied research and security coursework
 
-- [Sonar Denoising](projects/sonar-denoising/) combines the NKT internship benchmark with implementation details. Its chart shows median masked training MSE across 22 image folders from the [archived ten-epoch run](https://raw.githubusercontent.com/aabb00dd/Sonar-Denoising/94dd6bb9a71e0b17329d273c05fca4b72f706dd5/loss%20res).
+- [Sonar Denoising](projects/sonar-denoising/) summarizes the NKT internship benchmark and denoising workflow. Its chart shows median masked training MSE across 22 image folders in an archived ten-epoch run.
 - [Adversarial Vulnerabilities in Facial Recognition Systems](projects/facial-robustness/) links to the [standalone coursework repository](https://github.com/aabb00dd/Adversarial-Vulnerabilities-in-Facial-Recognition-Systems) for methodology and historical results.
