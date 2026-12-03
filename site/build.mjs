@@ -133,7 +133,7 @@ function card(project) {
     ${metric(project, 'card-metric')}
     <div class="card-links">
       <a class="text-link" href="${projectPath(project.slug)}" aria-label="View case study for ${escape(project.title)}">View case study ${icon('right')}</a>
-      ${project.showRepoOnCard === false ? '' : repository(project, 'text-link secondary-link')}
+      ${repository(project, 'text-link secondary-link')}
     </div>
   </div>
 </article>`;
@@ -149,7 +149,7 @@ function home() {
   <div class="hero-copy">
     <p class="role">${escape(person.title)}</p>
     <h1 id="name">${person.name}</h1>
-    <p class="intro">I build reproducible ML pipelines and serve models through tested APIs and containers. In my final year at BTH, I’m researching industrial computer vision with NKT.</p>
+    <p class="intro">${escape(person.introduction)}</p>
     <p class="availability">Graduating ${person.graduation} · Open to graduate and junior engineering roles</p>
     <div class="actions">
       <a class="button button-primary" href="#projects">View projects ${icon('down')}</a>
@@ -196,7 +196,7 @@ function home() {
   <div class="section-title"><h2>Education &amp; background</h2></div>
   <div class="about-copy">
     <p>I’m completing an M.Sc. in Engineering specializing in Artificial Intelligence and Machine Learning at Blekinge Institute of Technology. I expect to graduate in June 2027.</p>
-    <p>My current interests include industrial inspection, reproducible ML evaluation, and retrieval-augmented generation, especially how to evaluate retrieval quality and when an answer should abstain.</p>
+    <p>My research interests include industrial inspection, hybrid retrieval-augmented generation (RAG), and LLM evaluation, especially retrieval quality and when an answer should abstain.</p>
     <h3>Certifications</h3>
     <ul class="certificates">${certificates.map(([name, url]) => `<li><a class="text-link" href="${url}">${escape(name)}</a> · 2026</li>`).join('')}</ul>
   </div>
@@ -216,12 +216,11 @@ const studySections = [
 ];
 
 function study(project) {
-  const sources = project.sources?.map(([label, url]) => `<a class="text-link" href="${escape(url)}">${escape(label)} ${icon('external')}</a>`).join(' · ');
   const sectionContent = {
     problem: `<p>${escape(project.problem)}</p>`,
     approach: `<p>${escape(project.approach)}</p>${diagram(project)}`,
     contribution: `<p>${escape(project.contribution)}</p>`,
-    results: `<ul class="study-results">${project.results.map(result => `<li>${escape(result)}</li>`).join('')}</ul>${sources ? `<p>${sources}</p>` : ''}`,
+    results: `<ul class="study-results">${project.results.map(result => `<li>${escape(result)}</li>`).join('')}</ul>`,
     limits: `<p>${escape(project.limits)}</p>`,
   };
   return `
@@ -265,7 +264,7 @@ pages.set('index.html', html({
 for (const project of projects) {
   const brandedTitle = `${project.title} | ${person.name}`;
   pages.set(`projects/${project.slug}/index.html`, html({
-    path: projectPath(project.slug), title: brandedTitle.length <= 70 ? brandedTitle : project.title,
+    path: projectPath(project.slug), title: escape(brandedTitle).length <= 70 ? brandedTitle : project.title,
     description: project.summary, body: study(project),
     social: project.preview ? `/assets/${project.preview.src}` : undefined,
   }));

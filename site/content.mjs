@@ -6,17 +6,17 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/abdalrahman-mohammed-987268238/',
   email: 'abod1973.haitham@gmail.com',
   graduation: 'June 2027',
+  introduction: 'I’m a final-year M.Sc. in Engineering student specializing in AI and Machine Learning at BTH. I train and evaluate models, serve them through tested APIs and containers, and research industrial computer vision at NKT.',
 };
 
 const bth = `${person.github}/BTH-Engineering-Coursework`;
-const sonarSource = 'https://raw.githubusercontent.com/aabb00dd/Sonar-Denoising/94dd6bb9a71e0b17329d273c05fca4b72f706dd5';
 export const coursework = bth;
 
 export const projects = [
   {
     slug: 'movie-mlops',
     group: 'featured',
-    title: 'Movie Revenue Prediction MLOps',
+    title: 'Movie Revenue Prediction MLOps Pipeline',
     status: 'Completed coursework extension',
     period: 'Mar – Jun 2026',
     summary: 'A repeatable training pipeline and containerized API for predicting a movie’s revenue tier from TMDB metadata.',
@@ -35,14 +35,14 @@ export const projects = [
     results: [
       'The original course report describes 1,153,446 raw TMDB records before filtering.',
       'An earlier XGBoost run reported 0.904 ROC-AUC and 0.825 F1. ROC-AUC summarizes discrimination across thresholds. F1 combines precision and recall at the classification threshold. That run formed labels before splitting, so its scores predate the evaluation fix.',
-      'The corrected pipeline passed 13 tests, including a real XGBoost fixture and HTTP inference through Docker. The fixture verifies the system and does not measure TMDB model quality.',
+      'The corrected pipeline passed 13 automated tests. A separate Docker smoke test verified HTTP inference using an XGBoost model trained on fixture data. These checks cover pipeline behavior and serving.',
     ],
     limits: 'The archived dataset contains a Git LFS pointer. An authorized copy of the exact TMDB file is needed to reproduce results with the corrected evaluation. The service predicts a relative revenue class and is documented for local use.',
   },
   {
     slug: 'ecommerce-analytics',
     group: 'featured',
-    title: 'E-Commerce Customer & Sales Analytics',
+    title: 'E-Commerce Customer & Sales Analytics Dashboard',
     status: 'Completed independent project',
     period: 'Jan – Mar 2026',
     summary: 'A tested SQL pipeline and Excel dashboard for marketplace sales, delivery, and customer reviews.',
@@ -59,7 +59,7 @@ export const projects = [
     approach: 'The loader stages a database and checks join keys before replacing the output. SQL aggregates reviews and payments before joining them to delivered order items. Category and seller summaries weight each order once for review scores and keep unreviewed orders in revenue totals.',
     contribution: 'I built the SQLite analyses, delivered-order KPIs, exploratory notebook and Excel dashboard. The repository includes reproducible CSV ingestion, SQL views and regression tests.',
     results: [
-      'The archived export contains 110,840 rows and 96,478 distinct delivered orders. The original workbook reports about R$15.49 million in item revenue, defined as price plus freight.',
+      'The archived export contains 110,840 order-item rows across 96,478 distinct delivered orders. The original workbook reports about R$15.49 million in item revenue, defined as price plus freight.',
       'Five SQLite integration tests check delivered-item grain, multiple reviews, payment totals, calendar-date delivery logic, and missing-data recovery.',
       'The original analysis found an association between faster delivery and higher review scores. The relationship is observational.',
     ],
@@ -137,7 +137,7 @@ export const projects = [
     title: 'Industrial Computer Vision at NKT',
     status: 'Ongoing master’s thesis',
     period: 'Oct 2026 – Present',
-    summary: 'Research on vision-based detection of submillimeter surface defects in stranded conductors.',
+    summary: 'Research on vision-based detection of submillimeter surface defects in stranded copper and aluminum conductors.',
     stack: ['Computer vision', 'Image acquisition', 'Machine learning'],
     diagramTitle: 'Research plan',
     diagram: ['Controlled image acquisition', 'Image processing and model experiments', 'Detection and measurement evaluation'],
@@ -156,17 +156,11 @@ export const projects = [
     summary: 'A sonar image denoising pipeline and method benchmark developed during my machine learning internship at NKT.',
     stack: ['Python', 'OpenCV', 'scikit-image', 'scikit-learn', 'PyTorch'],
     metric: ['≈36%', 'lower average Speckle Index with a classical filter in the internship evaluation'],
-    repo: `${person.github}/Sonar-Denoising`,
-    showRepoOnCard: false,
     preview: {
       src: 'sonar-training-loss.webp', width: 1024, height: 512,
       alt: 'Across 22 image folders, median masked training MSE fell from 0.0886525 at epoch one to 0.0090045 at epoch ten.',
       caption: 'Median masked training loss from an archived ten-epoch run across 22 image folders.',
     },
-    sources: [
-      ['Pipeline README', `${sonarSource}/README.md`],
-      ['Archived training log', `${sonarSource}/loss%20res`],
-    ],
     diagramTitle: 'Sonar denoising and evaluation workflow',
     diagram: ['Grayscale sonar images', 'Overlapping patches and features', 'Classical and learned denoisers', 'Blended image reconstruction', 'Speckle and structure evaluation'],
     problem: 'During my machine learning internship at NKT, I compared methods for reducing speckle in sonar images while preserving structures needed for inspection. My ongoing master’s thesis investigates surface defect detection.',
@@ -185,14 +179,14 @@ export const projects = [
     title: 'Industrial Software Engineering',
     status: 'Ongoing BTH industry collaboration',
     period: 'Sep 2026 – Present',
-    summary: 'Frontend and integration work in a BTH team project with Malvacom and MCT Brattberg.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Docker', 'Azure'],
+    summary: 'Frontend, integration, and deployment work on an industrial project management platform with Malvacom and MCT Brattberg.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Monitor ERP', 'Docker', 'Microsoft Azure', 'GitHub Actions'],
     metric: ['10', 'members in the coursework team'],
-    diagramTitle: 'Public contribution scope',
-    diagram: ['Customer workflow requirements', 'React project and task views', 'Team review, testing and integration'],
+    diagramTitle: 'Platform and delivery overview',
+    diagram: ['React project and task views', 'Platform integration with PostgreSQL and Monitor ERP', 'GitHub Actions and Docker', 'Microsoft Azure deployment'],
     problem: 'Support project preparation, task assignment, and deadline tracking in an industrial customer workflow.',
-    approach: 'The team develops a web application with a React and TypeScript frontend. Git and Docker support collaborative development, and the system uses Microsoft Azure and REST integrations.',
-    contribution: 'I develop frontend features for project views, task assignments, and deadline tracking. I also contribute to integration and testing in the Agile team.',
+    approach: 'Our ten-member Agile team is developing an industrial project management platform. It uses PostgreSQL and integrates with Monitor ERP. The team uses Docker and GitHub Actions to support delivery to Microsoft Azure.',
+    contribution: 'I build project views, task assignment, and deadline tracking features with React, TypeScript, and Tailwind CSS. I contribute to software integration, testing, cloud deployment, and CI/CD. In development, I configure and coordinate coding agents and subagents for implementation, debugging, refactoring, and code review.',
     results: ['The project remains in progress. Customer usage and deployment metrics are unavailable publicly.'],
     limits: 'This overview covers my contribution and public project scope. Source code, customer data, and internal deployment details are private.',
   },
@@ -203,21 +197,21 @@ export const experiences = [
     organization: 'NKT',
     title: 'Master’s Thesis',
     period: 'Oct 2026 – Present',
-    description: 'Investigating industrial surface defect detection and designing controlled image acquisition for machine learning experiments.',
+    description: 'Designing controlled image acquisition and evaluating computer vision methods for detecting, classifying, and measuring submillimeter surface defects in stranded conductors.',
     project: 'nkt-computer-vision',
   },
   {
     organization: 'Malvacom & MCT Brattberg',
     title: 'Advanced Software Project in Teams',
     period: 'Sep 2026 – Present',
-    description: 'Developing React and TypeScript features for project and task management and supporting integration and testing in a ten-person BTH team.',
+    description: 'Building project management, task assignment, and deadline tracking features and contributing to integration, testing, and cloud delivery in a ten-member Agile team.',
     project: 'industrial-software',
   },
   {
     organization: 'NKT',
     title: 'Machine Learning Intern',
     period: 'Jan – Jun 2026',
-    description: 'Developed Sonar Denoising, a reproducible Python pipeline for industrial imaging, and benchmarked classical and learned denoisers.',
+    description: 'Built the Sonar Denoising pipeline, benchmarked nine methods across 22 industrial imaging datasets, and presented the findings and recommendations to NKT engineers.',
     project: 'sonar-denoising',
   },
   {
@@ -229,10 +223,14 @@ export const experiences = [
 ];
 
 export const skills = [
-  ['Learning and vision', 'PyTorch, TensorFlow, scikit-learn, XGBoost, OpenCV, model evaluation'],
-  ['Serving and automation', 'FastAPI, MLflow, Docker, GitHub Actions, pytest'],
-  ['Software engineering', 'Python, JavaScript, TypeScript, React, Vite, Tailwind CSS, REST APIs, Git'],
-  ['Data and analysis', 'SQL, SQLite, pandas, NumPy, Matplotlib, Excel'],
+  ['Programming and databases', 'Python, SQL, TypeScript, JavaScript, PostgreSQL, SQLite, MySQL, C, C++'],
+  ['Machine learning', 'PyTorch, TensorFlow, scikit-learn, XGBoost, model training and evaluation'],
+  ['Computer vision', 'OpenCV, scikit-image, image processing, U-Net, ResNet'],
+  ['Generative AI and AI-assisted engineering', 'LLMs, prompt engineering, coding agents and subagents, agent orchestration, Claude Code, OpenAI Codex'],
+  ['Software engineering', 'FastAPI, REST APIs, React, Vite, Tailwind CSS, Express.js, Git'],
+  ['Cloud and MLOps', 'Microsoft Azure, cloud deployment, Docker, MLflow, model serving, GitHub Actions, GitHub Container Registry, CI/CD, Linux'],
+  ['Testing and code quality', 'pytest, Jest, Vitest, Ruff, mypy'],
+  ['Data analytics', 'pandas, NumPy, Excel, Matplotlib, data visualization'],
 ];
 
 export const certificates = [
